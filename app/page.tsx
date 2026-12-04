@@ -8,6 +8,7 @@ import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } fr
 import { Activity, ArrowRight, ArrowUpRight, BarChart3, Bot, Check, ChevronDown, CreditCard, FlaskConical, Globe, LayoutDashboard, Mail, Menu, Mic, MousePointerClick, Package, Palette, PanelRightOpen, Radio, Rocket, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Store, Target, TrendingUp, Users, Wallet, WandSparkles, X, Zap } from 'lucide-react';
 import { SUBSCRIPTION_PLANS } from '@/lib/store';
 import { tokenFormat, FORGE_TOKEN_COSTS, FORGE_OPERATION_LABELS, type ForgeOperation } from '@/lib/plans';
+import ProductFilm from '@/components/landing/ProductFilm';
 import LandingAssistant from '@/components/landing/LandingAssistant';
 import ForgeAdsShowcase from '@/components/landing/ForgeAdsShowcase';
 import { WhyMenu, WhySection } from '@/components/landing/WhyShopForge';
@@ -199,6 +200,7 @@ export default function Home() {
     </header>
     <main>
       <LaunchStudio href={href} cta={cta}/>
+      <ProductFilm href={href} cta={cta}/>
       <WhySection/>
 
       <section id="features" className={shell+' scroll-mt-24 py-20 sm:py-28'}>
