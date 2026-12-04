@@ -140,7 +140,7 @@ function LaunchStudio({href,cta,theme,setTheme}:{href:string;cta:string;theme:La
   const enter=(delay:number,x=0,y=18)=>({initial:reduce?false:{opacity:0,x,y,scale:.94},animate:{opacity:1,x:0,y:0,scale:1},transition:{duration:reduce?0:.75,delay:reduce?0:delay,ease:[.22,1,.36,1] as const}});
   const panel='relative rounded-2xl border border-white/15 bg-[var(--sf-c182c24,#182c24)]/95 p-3 shadow-[0_18px_50px_-18px_#000] backdrop-blur-md';
   return <section className="relative isolate overflow-hidden bg-[var(--sf-c0b1712,#0b1712)] text-[color:var(--sf-cf5f8f5,#f5f8f5)]">
-    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,#234332_0%,transparent_66%)]"/>
+    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,var(--sf-c234332,#234332)_0%,transparent_66%)]"/>
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-40" style={{backgroundImage:'radial-gradient(circle,color-mix(in srgb,var(--sf-cd3f2de,#d3f2de) 22%,transparent) 1px,transparent 1px)',backgroundSize:'30px 30px',maskImage:'linear-gradient(to bottom,transparent,#000 15%,#000 85%,transparent)'}}/>
     <div className="relative mx-auto max-w-[1480px] px-5 pb-7 pt-12 sm:px-8 lg:pb-10 lg:pt-8">
       <div className="flex items-center justify-between gap-2 text-[10px] font-medium uppercase tracking-[.13em] text-[color:var(--sf-ca9beb0,#a9beb0)] sm:text-xs"><span className="flex items-center gap-2"><span className="h-2 w-2 rounded-full" style={{backgroundColor:accent}}/> ShopForge / Studio</span><span className="hidden sm:inline">Construtor visual · demonstração</span></div>

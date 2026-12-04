@@ -115,13 +115,18 @@
 @property --sf-cf8faf5 { syntax: '<color>'; inherits: true; initial-value: #f8faf5; }
 @property --sf-cfaf9f5 { syntax: '<color>'; inherits: true; initial-value: #faf9f5; }
 
+@property --sf-c234332 { syntax: '<color>'; inherits: true; initial-value: #234332; }
+@property --sf-c28563d { syntax: '<color>'; inherits: true; initial-value: #28563d; }
+
 .sf-landing {
-  transition-property: --sf-c092519, --sf-c0b1712, --sf-c102019, --sf-c10261c, --sf-c103923, --sf-c13291f, --sf-c132b20, --sf-c13704b, --sf-c14251c, --sf-c142e21, --sf-c16291e, --sf-c172b20, --sf-c172d20, --sf-c173b2a, --sf-c182c24, --sf-c193729, --sf-c1b2d22, --sf-c204633, --sf-c204d36, --sf-c234631, --sf-c245439, --sf-c24633e, --sf-c258858, --sf-c263b30, --sf-c263d2d, --sf-c284637, --sf-c286346, --sf-c2b9e61, --sf-c2c9967, --sf-c31905b, --sf-c34523d, --sf-c345b45, --sf-c42584a, --sf-c45604e, --sf-c48ac74, --sf-c49b878, --sf-c4b6253, --sf-c506459, --sf-c53685a, --sf-c607467, --sf-c65786a, --sf-c65d898, --sf-c66776b, --sf-c687e6b, --sf-c80c899, --sf-c90ad83, --sf-c91b29a, --sf-c9ae5ae, --sf-ca3f5b5, --sf-ca9beb0, --sf-cacc3b2, --sf-cb3c9b0, --sf-cb7d0bf, --sf-cb8ccbf, --sf-cb8cdbf, --sf-cb8cfbe, --sf-cb9ccbd, --sf-cb9cebe, --sf-cb9cebf, --sf-cb9f2cb, --sf-cbbcec0, --sf-cc0d2c2, --sf-cc0d4c5, --sf-cc1d3c6, --sf-cc3d8b7, --sf-cc5ffd1, --sf-cc9d5cd, --sf-cc9d8cc, --sf-ccad8ce, --sf-ccde5d4, --sf-cd0e6d5, --sf-cd3f2de, --sf-cd4e1d6, --sf-cd5ddd3, --sf-cd5e5da, --sf-cd5e6d9, --sf-cd6e6db, --sf-cd6e9cf, --sf-cd7ddd4, --sf-cd8e4da, --sf-cd8ffe1, --sf-cd9e2dc, --sf-cdbe7df, --sf-cdbeade, --sf-cdce6dd, --sf-cdce7da, --sf-cdce8df, --sf-cdce9df, --sf-cdde4d6, --sf-cdff3e4, --sf-ce0e8e2, --sf-ce0eddf, --sf-ce0eee4, --sf-ce1e9e3, --sf-ce3e9e4, --sf-ce3f4e8, --sf-ce5eee5, --sf-ce5eee8, --sf-ce6ede8, --sf-ce7ece4, --sf-ce7efe5, --sf-ce7f4e9, --sf-cedf1e8, --sf-cedf2ec, --sf-cedf3ee, --sf-ceef2ea, --sf-ceff4ef, --sf-ceff5f0, --sf-cf1f5ef, --sf-cf1f8f2, --sf-cf3f8f4, --sf-cf5f8f5, --sf-cf7faf7, --sf-cf8faf5, --sf-cfaf9f5;
+  transition-property: --sf-c234332, --sf-c28563d, --sf-c092519, --sf-c0b1712, --sf-c102019, --sf-c10261c, --sf-c103923, --sf-c13291f, --sf-c132b20, --sf-c13704b, --sf-c14251c, --sf-c142e21, --sf-c16291e, --sf-c172b20, --sf-c172d20, --sf-c173b2a, --sf-c182c24, --sf-c193729, --sf-c1b2d22, --sf-c204633, --sf-c204d36, --sf-c234631, --sf-c245439, --sf-c24633e, --sf-c258858, --sf-c263b30, --sf-c263d2d, --sf-c284637, --sf-c286346, --sf-c2b9e61, --sf-c2c9967, --sf-c31905b, --sf-c34523d, --sf-c345b45, --sf-c42584a, --sf-c45604e, --sf-c48ac74, --sf-c49b878, --sf-c4b6253, --sf-c506459, --sf-c53685a, --sf-c607467, --sf-c65786a, --sf-c65d898, --sf-c66776b, --sf-c687e6b, --sf-c80c899, --sf-c90ad83, --sf-c91b29a, --sf-c9ae5ae, --sf-ca3f5b5, --sf-ca9beb0, --sf-cacc3b2, --sf-cb3c9b0, --sf-cb7d0bf, --sf-cb8ccbf, --sf-cb8cdbf, --sf-cb8cfbe, --sf-cb9ccbd, --sf-cb9cebe, --sf-cb9cebf, --sf-cb9f2cb, --sf-cbbcec0, --sf-cc0d2c2, --sf-cc0d4c5, --sf-cc1d3c6, --sf-cc3d8b7, --sf-cc5ffd1, --sf-cc9d5cd, --sf-cc9d8cc, --sf-ccad8ce, --sf-ccde5d4, --sf-cd0e6d5, --sf-cd3f2de, --sf-cd4e1d6, --sf-cd5ddd3, --sf-cd5e5da, --sf-cd5e6d9, --sf-cd6e6db, --sf-cd6e9cf, --sf-cd7ddd4, --sf-cd8e4da, --sf-cd8ffe1, --sf-cd9e2dc, --sf-cdbe7df, --sf-cdbeade, --sf-cdce6dd, --sf-cdce7da, --sf-cdce8df, --sf-cdce9df, --sf-cdde4d6, --sf-cdff3e4, --sf-ce0e8e2, --sf-ce0eddf, --sf-ce0eee4, --sf-ce1e9e3, --sf-ce3e9e4, --sf-ce3f4e8, --sf-ce5eee5, --sf-ce5eee8, --sf-ce6ede8, --sf-ce7ece4, --sf-ce7efe5, --sf-ce7f4e9, --sf-cedf1e8, --sf-cedf2ec, --sf-cedf3ee, --sf-ceef2ea, --sf-ceff4ef, --sf-ceff5f0, --sf-cf1f5ef, --sf-cf1f8f2, --sf-cf3f8f4, --sf-cf5f8f5, --sf-cf7faf7, --sf-cf8faf5, --sf-cfaf9f5;
   transition-duration: 720ms;
   transition-timing-function: cubic-bezier(.22, 1, .36, 1);
 }
 
 .sf-landing[data-landing-theme="mint"] {
+  --sf-c234332: #234332;
+  --sf-c28563d: #28563d;
   --sf-c092519: #092519;
   --sf-c0b1712: #0b1712;
   --sf-c102019: #102019;
@@ -240,6 +245,8 @@
 }
 
 .sf-landing[data-landing-theme="lavender"] {
+  --sf-c234332: #46315d;
+  --sf-c28563d: #563a7b;
   --sf-c092519: #281151;
   --sf-c0b1712: #181125;
   --sf-c102019: #211833;
@@ -358,6 +365,8 @@
 }
 
 .sf-landing[data-landing-theme="sand"] {
+  --sf-c234332: #4c391e;
+  --sf-c28563d: #5c4a24;
   --sf-c092519: #291f0b;
   --sf-c0b1712: #18140c;
   --sf-c102019: #221c11;
@@ -476,6 +485,8 @@
 }
 
 .sf-landing[data-landing-theme="blue"] {
+  --sf-c234332: #263e52;
+  --sf-c28563d: #2c5069;
   --sf-c092519: #0d2233;
   --sf-c0b1712: #0e151c;
   --sf-c102019: #141e26;
