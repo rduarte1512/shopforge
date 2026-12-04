@@ -1,0 +1,598 @@
+/* Landing-only palette. Registered inherited colors interpolate without remounting UI. */
+@property --sf-c092519 { syntax: '<color>'; inherits: true; initial-value: #092519; }
+@property --sf-c0b1712 { syntax: '<color>'; inherits: true; initial-value: #0b1712; }
+@property --sf-c102019 { syntax: '<color>'; inherits: true; initial-value: #102019; }
+@property --sf-c10261c { syntax: '<color>'; inherits: true; initial-value: #10261c; }
+@property --sf-c103923 { syntax: '<color>'; inherits: true; initial-value: #103923; }
+@property --sf-c13291f { syntax: '<color>'; inherits: true; initial-value: #13291f; }
+@property --sf-c132b20 { syntax: '<color>'; inherits: true; initial-value: #132b20; }
+@property --sf-c13704b { syntax: '<color>'; inherits: true; initial-value: #13704b; }
+@property --sf-c14251c { syntax: '<color>'; inherits: true; initial-value: #14251c; }
+@property --sf-c142e21 { syntax: '<color>'; inherits: true; initial-value: #142e21; }
+@property --sf-c16291e { syntax: '<color>'; inherits: true; initial-value: #16291e; }
+@property --sf-c172b20 { syntax: '<color>'; inherits: true; initial-value: #172b20; }
+@property --sf-c172d20 { syntax: '<color>'; inherits: true; initial-value: #172d20; }
+@property --sf-c173b2a { syntax: '<color>'; inherits: true; initial-value: #173b2a; }
+@property --sf-c182c24 { syntax: '<color>'; inherits: true; initial-value: #182c24; }
+@property --sf-c193729 { syntax: '<color>'; inherits: true; initial-value: #193729; }
+@property --sf-c1b2d22 { syntax: '<color>'; inherits: true; initial-value: #1b2d22; }
+@property --sf-c204633 { syntax: '<color>'; inherits: true; initial-value: #204633; }
+@property --sf-c204d36 { syntax: '<color>'; inherits: true; initial-value: #204d36; }
+@property --sf-c234631 { syntax: '<color>'; inherits: true; initial-value: #234631; }
+@property --sf-c245439 { syntax: '<color>'; inherits: true; initial-value: #245439; }
+@property --sf-c24633e { syntax: '<color>'; inherits: true; initial-value: #24633e; }
+@property --sf-c258858 { syntax: '<color>'; inherits: true; initial-value: #258858; }
+@property --sf-c263b30 { syntax: '<color>'; inherits: true; initial-value: #263b30; }
+@property --sf-c263d2d { syntax: '<color>'; inherits: true; initial-value: #263d2d; }
+@property --sf-c284637 { syntax: '<color>'; inherits: true; initial-value: #284637; }
+@property --sf-c286346 { syntax: '<color>'; inherits: true; initial-value: #286346; }
+@property --sf-c2b9e61 { syntax: '<color>'; inherits: true; initial-value: #2b9e61; }
+@property --sf-c2c9967 { syntax: '<color>'; inherits: true; initial-value: #2c9967; }
+@property --sf-c31905b { syntax: '<color>'; inherits: true; initial-value: #31905b; }
+@property --sf-c34523d { syntax: '<color>'; inherits: true; initial-value: #34523d; }
+@property --sf-c345b45 { syntax: '<color>'; inherits: true; initial-value: #345b45; }
+@property --sf-c42584a { syntax: '<color>'; inherits: true; initial-value: #42584a; }
+@property --sf-c45604e { syntax: '<color>'; inherits: true; initial-value: #45604e; }
+@property --sf-c48ac74 { syntax: '<color>'; inherits: true; initial-value: #48ac74; }
+@property --sf-c49b878 { syntax: '<color>'; inherits: true; initial-value: #49b878; }
+@property --sf-c4b6253 { syntax: '<color>'; inherits: true; initial-value: #4b6253; }
+@property --sf-c506459 { syntax: '<color>'; inherits: true; initial-value: #506459; }
+@property --sf-c53685a { syntax: '<color>'; inherits: true; initial-value: #53685a; }
+@property --sf-c607467 { syntax: '<color>'; inherits: true; initial-value: #607467; }
+@property --sf-c65786a { syntax: '<color>'; inherits: true; initial-value: #65786a; }
+@property --sf-c65d898 { syntax: '<color>'; inherits: true; initial-value: #65d898; }
+@property --sf-c66776b { syntax: '<color>'; inherits: true; initial-value: #66776b; }
+@property --sf-c687e6b { syntax: '<color>'; inherits: true; initial-value: #687e6b; }
+@property --sf-c80c899 { syntax: '<color>'; inherits: true; initial-value: #80c899; }
+@property --sf-c90ad83 { syntax: '<color>'; inherits: true; initial-value: #90ad83; }
+@property --sf-c91b29a { syntax: '<color>'; inherits: true; initial-value: #91b29a; }
+@property --sf-c9ae5ae { syntax: '<color>'; inherits: true; initial-value: #9ae5ae; }
+@property --sf-ca3f5b5 { syntax: '<color>'; inherits: true; initial-value: #a3f5b5; }
+@property --sf-ca9beb0 { syntax: '<color>'; inherits: true; initial-value: #a9beb0; }
+@property --sf-cacc3b2 { syntax: '<color>'; inherits: true; initial-value: #acc3b2; }
+@property --sf-cb3c9b0 { syntax: '<color>'; inherits: true; initial-value: #b3c9b0; }
+@property --sf-cb7d0bf { syntax: '<color>'; inherits: true; initial-value: #b7d0bf; }
+@property --sf-cb8ccbf { syntax: '<color>'; inherits: true; initial-value: #b8ccbf; }
+@property --sf-cb8cdbf { syntax: '<color>'; inherits: true; initial-value: #b8cdbf; }
+@property --sf-cb8cfbe { syntax: '<color>'; inherits: true; initial-value: #b8cfbe; }
+@property --sf-cb9ccbd { syntax: '<color>'; inherits: true; initial-value: #b9ccbd; }
+@property --sf-cb9cebe { syntax: '<color>'; inherits: true; initial-value: #b9cebe; }
+@property --sf-cb9cebf { syntax: '<color>'; inherits: true; initial-value: #b9cebf; }
+@property --sf-cb9f2cb { syntax: '<color>'; inherits: true; initial-value: #b9f2cb; }
+@property --sf-cbbcec0 { syntax: '<color>'; inherits: true; initial-value: #bbcec0; }
+@property --sf-cc0d2c2 { syntax: '<color>'; inherits: true; initial-value: #c0d2c2; }
+@property --sf-cc0d4c5 { syntax: '<color>'; inherits: true; initial-value: #c0d4c5; }
+@property --sf-cc1d3c6 { syntax: '<color>'; inherits: true; initial-value: #c1d3c6; }
+@property --sf-cc3d8b7 { syntax: '<color>'; inherits: true; initial-value: #c3d8b7; }
+@property --sf-cc5ffd1 { syntax: '<color>'; inherits: true; initial-value: #c5ffd1; }
+@property --sf-cc9d5cd { syntax: '<color>'; inherits: true; initial-value: #c9d5cd; }
+@property --sf-cc9d8cc { syntax: '<color>'; inherits: true; initial-value: #c9d8cc; }
+@property --sf-ccad8ce { syntax: '<color>'; inherits: true; initial-value: #cad8ce; }
+@property --sf-ccde5d4 { syntax: '<color>'; inherits: true; initial-value: #cde5d4; }
+@property --sf-cd0e6d5 { syntax: '<color>'; inherits: true; initial-value: #d0e6d5; }
+@property --sf-cd3f2de { syntax: '<color>'; inherits: true; initial-value: #d3f2de; }
+@property --sf-cd4e1d6 { syntax: '<color>'; inherits: true; initial-value: #d4e1d6; }
+@property --sf-cd5ddd3 { syntax: '<color>'; inherits: true; initial-value: #d5ddd3; }
+@property --sf-cd5e5da { syntax: '<color>'; inherits: true; initial-value: #d5e5da; }
+@property --sf-cd5e6d9 { syntax: '<color>'; inherits: true; initial-value: #d5e6d9; }
+@property --sf-cd6e6db { syntax: '<color>'; inherits: true; initial-value: #d6e6db; }
+@property --sf-cd6e9cf { syntax: '<color>'; inherits: true; initial-value: #d6e9cf; }
+@property --sf-cd7ddd4 { syntax: '<color>'; inherits: true; initial-value: #d7ddd4; }
+@property --sf-cd8e4da { syntax: '<color>'; inherits: true; initial-value: #d8e4da; }
+@property --sf-cd8ffe1 { syntax: '<color>'; inherits: true; initial-value: #d8ffe1; }
+@property --sf-cd9e2dc { syntax: '<color>'; inherits: true; initial-value: #d9e2dc; }
+@property --sf-cdbe7df { syntax: '<color>'; inherits: true; initial-value: #dbe7df; }
+@property --sf-cdbeade { syntax: '<color>'; inherits: true; initial-value: #dbeade; }
+@property --sf-cdce6dd { syntax: '<color>'; inherits: true; initial-value: #dce6dd; }
+@property --sf-cdce7da { syntax: '<color>'; inherits: true; initial-value: #dce7da; }
+@property --sf-cdce8df { syntax: '<color>'; inherits: true; initial-value: #dce8df; }
+@property --sf-cdce9df { syntax: '<color>'; inherits: true; initial-value: #dce9df; }
+@property --sf-cdde4d6 { syntax: '<color>'; inherits: true; initial-value: #dde4d6; }
+@property --sf-cdff3e4 { syntax: '<color>'; inherits: true; initial-value: #dff3e4; }
+@property --sf-ce0e8e2 { syntax: '<color>'; inherits: true; initial-value: #e0e8e2; }
+@property --sf-ce0eddf { syntax: '<color>'; inherits: true; initial-value: #e0eddf; }
+@property --sf-ce0eee4 { syntax: '<color>'; inherits: true; initial-value: #e0eee4; }
+@property --sf-ce1e9e3 { syntax: '<color>'; inherits: true; initial-value: #e1e9e3; }
+@property --sf-ce3e9e4 { syntax: '<color>'; inherits: true; initial-value: #e3e9e4; }
+@property --sf-ce3f4e8 { syntax: '<color>'; inherits: true; initial-value: #e3f4e8; }
+@property --sf-ce5eee5 { syntax: '<color>'; inherits: true; initial-value: #e5eee5; }
+@property --sf-ce5eee8 { syntax: '<color>'; inherits: true; initial-value: #e5eee8; }
+@property --sf-ce6ede8 { syntax: '<color>'; inherits: true; initial-value: #e6ede8; }
+@property --sf-ce7ece4 { syntax: '<color>'; inherits: true; initial-value: #e7ece4; }
+@property --sf-ce7efe5 { syntax: '<color>'; inherits: true; initial-value: #e7efe5; }
+@property --sf-ce7f4e9 { syntax: '<color>'; inherits: true; initial-value: #e7f4e9; }
+@property --sf-cedf1e8 { syntax: '<color>'; inherits: true; initial-value: #edf1e8; }
+@property --sf-cedf2ec { syntax: '<color>'; inherits: true; initial-value: #edf2ec; }
+@property --sf-cedf3ee { syntax: '<color>'; inherits: true; initial-value: #edf3ee; }
+@property --sf-ceef2ea { syntax: '<color>'; inherits: true; initial-value: #eef2ea; }
+@property --sf-ceff4ef { syntax: '<color>'; inherits: true; initial-value: #eff4ef; }
+@property --sf-ceff5f0 { syntax: '<color>'; inherits: true; initial-value: #eff5f0; }
+@property --sf-cf1f5ef { syntax: '<color>'; inherits: true; initial-value: #f1f5ef; }
+@property --sf-cf1f8f2 { syntax: '<color>'; inherits: true; initial-value: #f1f8f2; }
+@property --sf-cf3f8f4 { syntax: '<color>'; inherits: true; initial-value: #f3f8f4; }
+@property --sf-cf5f8f5 { syntax: '<color>'; inherits: true; initial-value: #f5f8f5; }
+@property --sf-cf7faf7 { syntax: '<color>'; inherits: true; initial-value: #f7faf7; }
+@property --sf-cf8faf5 { syntax: '<color>'; inherits: true; initial-value: #f8faf5; }
+@property --sf-cfaf9f5 { syntax: '<color>'; inherits: true; initial-value: #faf9f5; }
+
+.sf-landing {
+  transition-property: --sf-c092519, --sf-c0b1712, --sf-c102019, --sf-c10261c, --sf-c103923, --sf-c13291f, --sf-c132b20, --sf-c13704b, --sf-c14251c, --sf-c142e21, --sf-c16291e, --sf-c172b20, --sf-c172d20, --sf-c173b2a, --sf-c182c24, --sf-c193729, --sf-c1b2d22, --sf-c204633, --sf-c204d36, --sf-c234631, --sf-c245439, --sf-c24633e, --sf-c258858, --sf-c263b30, --sf-c263d2d, --sf-c284637, --sf-c286346, --sf-c2b9e61, --sf-c2c9967, --sf-c31905b, --sf-c34523d, --sf-c345b45, --sf-c42584a, --sf-c45604e, --sf-c48ac74, --sf-c49b878, --sf-c4b6253, --sf-c506459, --sf-c53685a, --sf-c607467, --sf-c65786a, --sf-c65d898, --sf-c66776b, --sf-c687e6b, --sf-c80c899, --sf-c90ad83, --sf-c91b29a, --sf-c9ae5ae, --sf-ca3f5b5, --sf-ca9beb0, --sf-cacc3b2, --sf-cb3c9b0, --sf-cb7d0bf, --sf-cb8ccbf, --sf-cb8cdbf, --sf-cb8cfbe, --sf-cb9ccbd, --sf-cb9cebe, --sf-cb9cebf, --sf-cb9f2cb, --sf-cbbcec0, --sf-cc0d2c2, --sf-cc0d4c5, --sf-cc1d3c6, --sf-cc3d8b7, --sf-cc5ffd1, --sf-cc9d5cd, --sf-cc9d8cc, --sf-ccad8ce, --sf-ccde5d4, --sf-cd0e6d5, --sf-cd3f2de, --sf-cd4e1d6, --sf-cd5ddd3, --sf-cd5e5da, --sf-cd5e6d9, --sf-cd6e6db, --sf-cd6e9cf, --sf-cd7ddd4, --sf-cd8e4da, --sf-cd8ffe1, --sf-cd9e2dc, --sf-cdbe7df, --sf-cdbeade, --sf-cdce6dd, --sf-cdce7da, --sf-cdce8df, --sf-cdce9df, --sf-cdde4d6, --sf-cdff3e4, --sf-ce0e8e2, --sf-ce0eddf, --sf-ce0eee4, --sf-ce1e9e3, --sf-ce3e9e4, --sf-ce3f4e8, --sf-ce5eee5, --sf-ce5eee8, --sf-ce6ede8, --sf-ce7ece4, --sf-ce7efe5, --sf-ce7f4e9, --sf-cedf1e8, --sf-cedf2ec, --sf-cedf3ee, --sf-ceef2ea, --sf-ceff4ef, --sf-ceff5f0, --sf-cf1f5ef, --sf-cf1f8f2, --sf-cf3f8f4, --sf-cf5f8f5, --sf-cf7faf7, --sf-cf8faf5, --sf-cfaf9f5;
+  transition-duration: 720ms;
+  transition-timing-function: cubic-bezier(.22, 1, .36, 1);
+}
+
+.sf-landing[data-landing-theme="mint"] {
+  --sf-c092519: #092519;
+  --sf-c0b1712: #0b1712;
+  --sf-c102019: #102019;
+  --sf-c10261c: #10261c;
+  --sf-c103923: #103923;
+  --sf-c13291f: #13291f;
+  --sf-c132b20: #132b20;
+  --sf-c13704b: #13704b;
+  --sf-c14251c: #14251c;
+  --sf-c142e21: #142e21;
+  --sf-c16291e: #16291e;
+  --sf-c172b20: #172b20;
+  --sf-c172d20: #172d20;
+  --sf-c173b2a: #173b2a;
+  --sf-c182c24: #182c24;
+  --sf-c193729: #193729;
+  --sf-c1b2d22: #1b2d22;
+  --sf-c204633: #204633;
+  --sf-c204d36: #204d36;
+  --sf-c234631: #234631;
+  --sf-c245439: #245439;
+  --sf-c24633e: #24633e;
+  --sf-c258858: #258858;
+  --sf-c263b30: #263b30;
+  --sf-c263d2d: #263d2d;
+  --sf-c284637: #284637;
+  --sf-c286346: #286346;
+  --sf-c2b9e61: #2b9e61;
+  --sf-c2c9967: #2c9967;
+  --sf-c31905b: #31905b;
+  --sf-c34523d: #34523d;
+  --sf-c345b45: #345b45;
+  --sf-c42584a: #42584a;
+  --sf-c45604e: #45604e;
+  --sf-c48ac74: #48ac74;
+  --sf-c49b878: #49b878;
+  --sf-c4b6253: #4b6253;
+  --sf-c506459: #506459;
+  --sf-c53685a: #53685a;
+  --sf-c607467: #607467;
+  --sf-c65786a: #65786a;
+  --sf-c65d898: #65d898;
+  --sf-c66776b: #66776b;
+  --sf-c687e6b: #687e6b;
+  --sf-c80c899: #80c899;
+  --sf-c90ad83: #90ad83;
+  --sf-c91b29a: #91b29a;
+  --sf-c9ae5ae: #9ae5ae;
+  --sf-ca3f5b5: #a3f5b5;
+  --sf-ca9beb0: #a9beb0;
+  --sf-cacc3b2: #acc3b2;
+  --sf-cb3c9b0: #b3c9b0;
+  --sf-cb7d0bf: #b7d0bf;
+  --sf-cb8ccbf: #b8ccbf;
+  --sf-cb8cdbf: #b8cdbf;
+  --sf-cb8cfbe: #b8cfbe;
+  --sf-cb9ccbd: #b9ccbd;
+  --sf-cb9cebe: #b9cebe;
+  --sf-cb9cebf: #b9cebf;
+  --sf-cb9f2cb: #b9f2cb;
+  --sf-cbbcec0: #bbcec0;
+  --sf-cc0d2c2: #c0d2c2;
+  --sf-cc0d4c5: #c0d4c5;
+  --sf-cc1d3c6: #c1d3c6;
+  --sf-cc3d8b7: #c3d8b7;
+  --sf-cc5ffd1: #c5ffd1;
+  --sf-cc9d5cd: #c9d5cd;
+  --sf-cc9d8cc: #c9d8cc;
+  --sf-ccad8ce: #cad8ce;
+  --sf-ccde5d4: #cde5d4;
+  --sf-cd0e6d5: #d0e6d5;
+  --sf-cd3f2de: #d3f2de;
+  --sf-cd4e1d6: #d4e1d6;
+  --sf-cd5ddd3: #d5ddd3;
+  --sf-cd5e5da: #d5e5da;
+  --sf-cd5e6d9: #d5e6d9;
+  --sf-cd6e6db: #d6e6db;
+  --sf-cd6e9cf: #d6e9cf;
+  --sf-cd7ddd4: #d7ddd4;
+  --sf-cd8e4da: #d8e4da;
+  --sf-cd8ffe1: #d8ffe1;
+  --sf-cd9e2dc: #d9e2dc;
+  --sf-cdbe7df: #dbe7df;
+  --sf-cdbeade: #dbeade;
+  --sf-cdce6dd: #dce6dd;
+  --sf-cdce7da: #dce7da;
+  --sf-cdce8df: #dce8df;
+  --sf-cdce9df: #dce9df;
+  --sf-cdde4d6: #dde4d6;
+  --sf-cdff3e4: #dff3e4;
+  --sf-ce0e8e2: #e0e8e2;
+  --sf-ce0eddf: #e0eddf;
+  --sf-ce0eee4: #e0eee4;
+  --sf-ce1e9e3: #e1e9e3;
+  --sf-ce3e9e4: #e3e9e4;
+  --sf-ce3f4e8: #e3f4e8;
+  --sf-ce5eee5: #e5eee5;
+  --sf-ce5eee8: #e5eee8;
+  --sf-ce6ede8: #e6ede8;
+  --sf-ce7ece4: #e7ece4;
+  --sf-ce7efe5: #e7efe5;
+  --sf-ce7f4e9: #e7f4e9;
+  --sf-cedf1e8: #edf1e8;
+  --sf-cedf2ec: #edf2ec;
+  --sf-cedf3ee: #edf3ee;
+  --sf-ceef2ea: #eef2ea;
+  --sf-ceff4ef: #eff4ef;
+  --sf-ceff5f0: #eff5f0;
+  --sf-cf1f5ef: #f1f5ef;
+  --sf-cf1f8f2: #f1f8f2;
+  --sf-cf3f8f4: #f3f8f4;
+  --sf-cf5f8f5: #f5f8f5;
+  --sf-cf7faf7: #f7faf7;
+  --sf-cf8faf5: #f8faf5;
+  --sf-cfaf9f5: #faf9f5;
+}
+
+.sf-landing[data-landing-theme="lavender"] {
+  --sf-c092519: #281151;
+  --sf-c0b1712: #181125;
+  --sf-c102019: #211833;
+  --sf-c10261c: #281a42;
+  --sf-c103923: #391e79;
+  --sf-c13291f: #2b1e44;
+  --sf-c132b20: #2d1e49;
+  --sf-c13704b: #7737e4;
+  --sf-c14251c: #251d38;
+  --sf-c142e21: #2f204f;
+  --sf-c16291e: #28203f;
+  --sf-c172b20: #2b2142;
+  --sf-c172d20: #2c2247;
+  --sf-c173b2a: #3d266b;
+  --sf-c182c24: #2e2242;
+  --sf-c193729: #39275c;
+  --sf-c1b2d22: #2c2540;
+  --sf-c204633: #473275;
+  --sf-c204d36: #4e3488;
+  --sf-c234631: #443570;
+  --sf-c245439: #533a92;
+  --sf-c24633e: #603fbc;
+  --sf-c258858: #8861d9;
+  --sf-c263b30: #3b3250;
+  --sf-c263d2d: #3a3355;
+  --sf-c284637: #463866;
+  --sf-c286346: #6542b0;
+  --sf-c2b9e61: #987adf;
+  --sf-c2c9967: #9774dc;
+  --sf-c31905b: #8b6ed2;
+  --sf-c34523d: #4e4571;
+  --sf-c345b45: #5a4985;
+  --sf-c42584a: #564f6c;
+  --sf-c45604e: #5d5579;
+  --sf-c48ac74: #a28fd3;
+  --sf-c49b878: #ac9adb;
+  --sf-c4b6253: #5f5976;
+  --sf-c506459: #635c75;
+  --sf-c53685a: #65607a;
+  --sf-c607467: #726c84;
+  --sf-c65786a: #757187;
+  --sf-c65d898: #cabbf0;
+  --sf-c66776b: #747085;
+  --sf-c687e6b: #79768f;
+  --sf-c80c899: #bdb2e0;
+  --sf-c90ad83: #9fa3c1;
+  --sf-c91b29a: #aca7c3;
+  --sf-c9ae5ae: #d7d0f4;
+  --sf-ca3f5b5: #c0b4ff;
+  --sf-ca9beb0: #bbb6c9;
+  --sf-cacc3b2: #bfbbcf;
+  --sf-cb3c9b0: #c1c1d6;
+  --sf-cb7d0bf: #ccc7dc;
+  --sf-cb8ccbf: #c9c5d6;
+  --sf-cb8cdbf: #cac6d8;
+  --sf-cb8cfbe: #cac7da;
+  --sf-cb9ccbd: #c8c5d6;
+  --sf-cb9cebe: #cac7d9;
+  --sf-cb9cebf: #cac7d9;
+  --sf-cb9f2cb: #e7e2fb;
+  --sf-cbbcec0: #cac7d8;
+  --sf-cc0d2c2: #cdccdb;
+  --sf-cc0d4c5: #d0cdde;
+  --sf-cc1d3c6: #d0cddc;
+  --sf-cc3d8b7: #cdd1e5;
+  --sf-cc5ffd1: #f2efff;
+  --sf-cc9d5cd: #d3d1dc;
+  --sf-cc9d8cc: #d5d3e0;
+  --sf-ccad8ce: #d5d3df;
+  --sf-ccde5d4: #e0ddee;
+  --sf-cd0e6d5: #e1dfef;
+  --sf-cd3f2de: #ece8f9;
+  --sf-cd4e1d6: #dedce8;
+  --sf-cd5ddd3: #d9dae3;
+  --sf-cd5e5da: #e2dfec;
+  --sf-cd5e6d9: #e2e0ed;
+  --sf-cd6e6db: #e3e0ed;
+  --sf-cd6e9cf: #e1e3f2;
+  --sf-cd7ddd4: #dadbe2;
+  --sf-cd8e4da: #e1e0ea;
+  --sf-cd8ffe1: #f6f4ff;
+  --sf-cd9e2dc: #e1dfe7;
+  --sf-cdbe7df: #e5e3ed;
+  --sf-cdbeade: #e7e5f0;
+  --sf-cdce6dd: #e3e2eb;
+  --sf-cdce7da: #e3e3ed;
+  --sf-cdce8df: #e6e4ee;
+  --sf-cdce9df: #e6e4ef;
+  --sf-cdde4d6: #dfe1ea;
+  --sf-cdff3e4: #efedf9;
+  --sf-ce0e8e2: #e6e5ec;
+  --sf-ce0eddf: #e9e9f3;
+  --sf-ce0eee4: #ebe9f4;
+  --sf-ce1e9e3: #e7e6ed;
+  --sf-ce3e9e4: #e8e7ec;
+  --sf-ce3f4e8: #f1eef9;
+  --sf-ce5eee5: #ebebf2;
+  --sf-ce5eee8: #ecebf2;
+  --sf-ce6ede8: #eceaf1;
+  --sf-ce7ece4: #e9eaf0;
+  --sf-ce7efe5: #ececf4;
+  --sf-ce7f4e9: #f1f0f8;
+  --sf-cedf1e8: #eef0f5;
+  --sf-cedf2ec: #f0f0f5;
+  --sf-cedf3ee: #f2f1f6;
+  --sf-ceef2ea: #eff1f5;
+  --sf-ceff4ef: #f2f2f6;
+  --sf-ceff5f0: #f4f3f8;
+  --sf-cf1f5ef: #f3f4f8;
+  --sf-cf1f8f2: #f6f6fb;
+  --sf-cf3f8f4: #f7f6fa;
+  --sf-cf5f8f5: #f7f7fa;
+  --sf-cf7faf7: #f9f9fb;
+  --sf-cf8faf5: #f8f9fc;
+  --sf-cfaf9f5: #f9f8fc;
+}
+
+.sf-landing[data-landing-theme="sand"] {
+  --sf-c092519: #291f0b;
+  --sf-c0b1712: #18140c;
+  --sf-c102019: #221c11;
+  --sf-c10261c: #292112;
+  --sf-c103923: #412f13;
+  --sf-c13291f: #2c2415;
+  --sf-c132b20: #2e2515;
+  --sf-c13704b: #7d5d17;
+  --sf-c14251c: #272016;
+  --sf-c142e21: #322716;
+  --sf-c16291e: #2c2418;
+  --sf-c172b20: #2e2619;
+  --sf-c172d20: #31271a;
+  --sf-c173b2a: #40321a;
+  --sf-c182c24: #2e271a;
+  --sf-c193729: #3b301c;
+  --sf-c1b2d22: #30281d;
+  --sf-c204633: #4c3c24;
+  --sf-c204d36: #544224;
+  --sf-c234631: #4c3c27;
+  --sf-c245439: #5d4729;
+  --sf-c24633e: #70522a;
+  --sf-c258858: #99712c;
+  --sf-c263b30: #3e3528;
+  --sf-c263d2d: #42362a;
+  --sf-c284637: #4a3e2b;
+  --sf-c286346: #6c552d;
+  --sf-c2b9e61: #b48234;
+  --sf-c2c9967: #aa8034;
+  --sf-c31905b: #a2783a;
+  --sf-c34523d: #584939;
+  --sf-c345b45: #615039;
+  --sf-c42584a: #5b5145;
+  --sf-c45604e: #655849;
+  --sf-c48ac74: #b9935d;
+  --sf-c49b878: #c39e6a;
+  --sf-c4b6253: #665b4f;
+  --sf-c506459: #665e53;
+  --sf-c53685a: #6b6256;
+  --sf-c607467: #776e63;
+  --sf-c65786a: #7b7268;
+  --sf-c65d898: #e0bd8b;
+  --sf-c66776b: #7a7269;
+  --sf-c687e6b: #83766d;
+  --sf-c80c899: #cfb494;
+  --sf-c90ad83: #ba9f99;
+  --sf-c91b29a: #b7a899;
+  --sf-c9ae5ae: #ebd0b5;
+  --sf-ca3f5b5: #efc49e;
+  --sf-ca9beb0: #c1b8ad;
+  --sf-cacc3b2: #c6bcb1;
+  --sf-cb3c9b0: #cfc0ba;
+  --sf-cb7d0bf: #d3c8bd;
+  --sf-cb8ccbf: #cec6bc;
+  --sf-cb8cdbf: #d0c7bc;
+  --sf-cb8cfbe: #d2c8bd;
+  --sf-cb9ccbd: #cfc6be;
+  --sf-cb9cebe: #d1c7be;
+  --sf-cb9cebf: #d1c7be;
+  --sf-cb9f2cb: #f5e2cd;
+  --sf-cbbcec0: #d1c8bf;
+  --sf-cc0d2c2: #d5ccc5;
+  --sf-cc0d4c5: #d7cdc5;
+  --sf-cc1d3c6: #d5cdc5;
+  --sf-cc3d8b7: #e2cdca;
+  --sf-cc5ffd1: #feefe1;
+  --sf-cc9d5cd: #d6d1cb;
+  --sf-cc9d8cc: #dad3cd;
+  --sf-ccad8ce: #dad3cd;
+  --sf-ccde5d4: #e8ddd3;
+  --sf-cd0e6d5: #e9dfd6;
+  --sf-cd3f2de: #f4e9dc;
+  --sf-cd4e1d6: #e3dcd7;
+  --sf-cd5ddd3: #e0d9d7;
+  --sf-cd5e5da: #e7e0d9;
+  --sf-cd5e6d9: #e8e0d9;
+  --sf-cd6e6db: #e8e1da;
+  --sf-cd6e9cf: #efe0dd;
+  --sf-cd7ddd4: #e0dad8;
+  --sf-cd8e4da: #e6e0db;
+  --sf-cd8ffe1: #fef4ea;
+  --sf-cd9e2dc: #e3dfdb;
+  --sf-cdbe7df: #e8e3dd;
+  --sf-cdbeade: #ece5df;
+  --sf-cdce6dd: #e8e2df;
+  --sf-cdce7da: #eae2df;
+  --sf-cdce8df: #eae4df;
+  --sf-cdce9df: #ebe5df;
+  --sf-cdde4d6: #e9dfdf;
+  --sf-cdff3e4: #f5ede5;
+  --sf-ce0e8e2: #e9e5e2;
+  --sf-ce0eddf: #f0e8e4;
+  --sf-ce0eee4: #f0eae3;
+  --sf-ce1e9e3: #eae6e3;
+  --sf-ce3e9e4: #eae7e4;
+  --sf-ce3f4e8: #f5efe8;
+  --sf-ce5eee5: #f0ebe8;
+  --sf-ce5eee8: #efebe7;
+  --sf-ce6ede8: #eeebe7;
+  --sf-ce7ece4: #efe9e8;
+  --sf-ce7efe5: #f2ebea;
+  --sf-ce7f4e9: #f6f0eb;
+  --sf-cedf1e8: #f4eeee;
+  --sf-cedf2ec: #f4f0ef;
+  --sf-cedf3ee: #f4f1ef;
+  --sf-ceef2ea: #f5efef;
+  --sf-ceff4ef: #f5f2f1;
+  --sf-ceff5f0: #f6f3f1;
+  --sf-cf1f5ef: #f7f3f2;
+  --sf-cf1f8f2: #f9f6f3;
+  --sf-cf3f8f4: #f9f6f4;
+  --sf-cf5f8f5: #f9f7f6;
+  --sf-cf7faf7: #fbf9f8;
+  --sf-cf8faf5: #fcf9f8;
+  --sf-cfaf9f5: #fcf8f3;
+}
+
+.sf-landing[data-landing-theme="blue"] {
+  --sf-c092519: #0d2233;
+  --sf-c0b1712: #0e151c;
+  --sf-c102019: #141e26;
+  --sf-c10261c: #14232f;
+  --sf-c103923: #163549;
+  --sf-c13291f: #182632;
+  --sf-c132b20: #182835;
+  --sf-c13704b: #1e65a4;
+  --sf-c14251c: #17232b;
+  --sf-c142e21: #192b38;
+  --sf-c16291e: #1a272f;
+  --sf-c172b20: #1b2931;
+  --sf-c172d20: #1b2a33;
+  --sf-c173b2a: #1e374a;
+  --sf-c182c24: #1d2934;
+  --sf-c193729: #1f3343;
+  --sf-c1b2d22: #1e2b32;
+  --sf-c204633: #274254;
+  --sf-c204d36: #28485e;
+  --sf-c234631: #294250;
+  --sf-c245439: #2c4f64;
+  --sf-c24633e: #2d5c78;
+  --sf-c258858: #337db4;
+  --sf-c263b30: #2b3841;
+  --sf-c263d2d: #2a3a42;
+  --sf-c284637: #2f4250;
+  --sf-c286346: #335c7a;
+  --sf-c2b9e61: #4092c8;
+  --sf-c2c9967: #438dc6;
+  --sf-c31905b: #3f86b2;
+  --sf-c34523d: #394f58;
+  --sf-c345b45: #3c5667;
+  --sf-c42584a: #46555d;
+  --sf-c45604e: #4a5d66;
+  --sf-c48ac74: #6da0c0;
+  --sf-c49b878: #78aac9;
+  --sf-c4b6253: #4f5f67;
+  --sf-c506459: #556169;
+  --sf-c53685a: #57656c;
+  --sf-c607467: #647178;
+  --sf-c65786a: #68767b;
+  --sf-c65d898: #9cc8e4;
+  --sf-c66776b: #69757a;
+  --sf-c687e6b: #6a7b80;
+  --sf-c80c899: #98bed1;
+  --sf-c90ad83: #84acab;
+  --sf-c91b29a: #98aeb6;
+  --sf-c9ae5ae: #b3daea;
+  --sf-ca3f5b5: #9bd9ef;
+  --sf-ca9beb0: #aebbc1;
+  --sf-cacc3b2: #b1c0c6;
+  --sf-cb3c9b0: #b1c7c9;
+  --sf-cb7d0bf: #bdccd3;
+  --sf-cb8ccbf: #bdc9cf;
+  --sf-cb8cdbf: #bdcad0;
+  --sf-cb8cfbe: #bdccd2;
+  --sf-cb9ccbd: #bcc9ce;
+  --sf-cb9cebe: #bdcbd0;
+  --sf-cb9cebf: #becbd1;
+  --sf-cb9f2cb: #cfe9f5;
+  --sf-cbbcec0: #bfcbd0;
+  --sf-cc0d2c2: #c2d0d3;
+  --sf-cc0d4c5: #c4d1d6;
+  --sf-cc1d3c6: #c5d0d5;
+  --sf-cc3d8b7: #b8d8d6;
+  --sf-cc5ffd1: #dcf5fe;
+  --sf-cc9d5cd: #ccd3d7;
+  --sf-cc9d8cc: #ccd6d9;
+  --sf-ccad8ce: #cdd6da;
+  --sf-ccde5d4: #d3e1e8;
+  --sf-cd0e6d5: #d5e3e8;
+  --sf-cd3f2de: #deedf5;
+  --sf-cd4e1d6: #d6dfe2;
+  --sf-cd5ddd3: #d3dddd;
+  --sf-cd5e5da: #d9e3e7;
+  --sf-cd5e6d9: #d9e4e8;
+  --sf-cd6e6db: #dae4e8;
+  --sf-cd6e9cf: #cfe8e8;
+  --sf-cd7ddd4: #d4dddd;
+  --sf-cd8e4da: #dae2e5;
+  --sf-cd8ffe1: #e8f8fe;
+  --sf-cd9e2dc: #dbe1e3;
+  --sf-cdbe7df: #dee5e9;
+  --sf-cdbeade: #dee8eb;
+  --sf-cdce6dd: #dde5e7;
+  --sf-cdce7da: #dae6e7;
+  --sf-cdce8df: #dee6e9;
+  --sf-cdce9df: #dfe7ea;
+  --sf-cdde4d6: #d7e4e3;
+  --sf-cdff3e4: #e4f0f5;
+  --sf-ce0e8e2: #e2e7e9;
+  --sf-ce0eddf: #e0eced;
+  --sf-ce0eee4: #e3ecf0;
+  --sf-ce1e9e3: #e3e8ea;
+  --sf-ce3e9e4: #e4e8ea;
+  --sf-ce3f4e8: #e8f1f6;
+  --sf-ce5eee5: #e6edee;
+  --sf-ce5eee8: #e7edef;
+  --sf-ce6ede8: #e7ecee;
+  --sf-ce7ece4: #e4ecec;
+  --sf-ce7efe5: #e5efef;
+  --sf-ce7f4e9: #e9f2f5;
+  --sf-cedf1e8: #e9f1f0;
+  --sf-cedf2ec: #ecf2f2;
+  --sf-cedf3ee: #eef2f3;
+  --sf-ceef2ea: #ebf2f1;
+  --sf-ceff4ef: #eff3f4;
+  --sf-ceff5f0: #f0f4f5;
+  --sf-cf1f5ef: #eff5f5;
+  --sf-cf1f8f2: #f2f7f8;
+  --sf-cf3f8f4: #f4f7f8;
+  --sf-cf5f8f5: #f5f8f8;
+  --sf-cf7faf7: #f7fafa;
+  --sf-cf8faf5: #f6faf9;
+  --sf-cfaf9f5: #f5f9fb;
+}
+
+/* Shared subscription comparison: keep the dashboard's styles unchanged. */
+.sf-landing .text-emerald-600 { color: var(--sf-c258858,#258858); }
+@media (prefers-reduced-motion: reduce) { .sf-landing { transition-duration: 0ms; } }
