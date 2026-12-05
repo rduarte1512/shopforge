@@ -6,7 +6,7 @@ import { useAuth } from '@/lib/auth-context';
 import SubscriptionPaymentMethods from '@/components/dashboard/SubscriptionPaymentMethods';
 import { PAYMENT_METHODS, type PaymentMethod, type TestCard, EMPTY_TEST_CARD, validTestCard, simulatedSubscriptionTotals, SIMULATED_VAT_PERCENT } from '@/lib/subscription-payment-methods';
 import { getPlan, effectiveForgePlan, SUBSCRIPTION_PLANS, tokenFormat } from '@/lib/plans';
-import { ArrowLeft, ArrowRight, ShieldCheck, CheckCircle2, Loader2, Sparkles, AlertCircle, UserRound, LockKeyhole, Zap } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, Sparkles, AlertCircle, UserRound, LockKeyhole, Zap } from 'lucide-react';
 
 const money = (amount: number) => new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' }).format(amount);
 
@@ -63,7 +63,6 @@ function CheckoutContent() {
           {downgrade && <p className="mt-4 rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 text-sm text-text-secondary">Os limites do novo plano entram em vigor de imediato. O consumo de tokens deste mês é mantido.</p>}
         </section>
         {!cancel && <SubscriptionPaymentMethods value={paymentMethod} onChange={setPaymentMethod} card={testCard} onCardChange={setTestCard} disabled={processing}/>}
-        <section className="flex gap-4 rounded-3xl border border-border bg-card-bg p-6"><ShieldCheck className="shrink-0 text-emerald-600" size={25}/><div><h2 className="font-bold">Confirmação sem cobrança</h2><p className="mt-1 text-sm leading-relaxed text-text-secondary">O pagamento é simulado. Os campos do cartão aceitam números de teste e nunca são enviados ao servidor. O plano é ativado sem cobrança.</p></div></section>
       </div>
       <aside className="rounded-[30px] border border-border bg-card-bg p-6 shadow-lg lg:sticky lg:top-24 md:p-8">
         <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-text-muted">Resumo do plano</p><h2 className="mt-2 text-3xl font-black">{plan.name}</h2><p className="mt-2 text-sm leading-relaxed text-text-secondary">{plan.description}</p></div><div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600"><Zap size={24}/></div></div>
