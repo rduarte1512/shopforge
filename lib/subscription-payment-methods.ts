@@ -17,3 +17,25 @@ export function isPaymentMethod(value: unknown): value is PaymentMethod {
 export function validMethodForPlan(plan: string, method: unknown): boolean {
   return plan === 'STARTER' ? method === undefined || method === null : isPaymentMethod(method);
 }
+
+// Public sandbox fixtures only. No real card number can complete the simulation.
+export const TEST_CARDS = [
+ {number:'4242424242424242',brand:'VISA',codeLength:3},
+ {number:'5555555555554444',brand:'MASTERCARD',codeLength:3},
+ {number:'378282246310005',brand:'AMEX',codeLength:4},
+] as const;
+export type TestCard = { holder:string; number:string; expiry:string; code:string };
+export const EMPTY_TEST_CARD:TestCard = {holder:'',number:'',expiry:'',code:''};
+export function testCardPrefix(number:string) {
+ return /^\d{0,16}$/.test(number) && TEST_CARDS.some(card=>card.number.startsWith(number));
+}
+export function formatTestNumber(number:string) {
+ return number.startsWith('37')?[number.slice(0,4),number.slice(4,10),number.slice(10,15)].filter(Boolean).join(' '):(number.match(/\d{1,4}/g)||[]).join(' ');
+}
+export function validTestCard(card:TestCard,now=new Date()) {
+ const fixture=TEST_CARDS.find(item=>item.number===card.number);
+ const expiry=/^(0[1-9]|1[0-2])\/(\d{2})$/.exec(card.expiry);
+ if(!fixture||!expiry||card.holder.trim().length<3||!new RegExp('^\\d{'+fixture.codeLength+'}$').test(card.code))return false;
+ const month=Number(expiry[1]),year=2000+Number(expiry[2]);
+ return year>now.getFullYear()||(year===now.getFullYear()&&month>=now.getMonth()+1);
+}
