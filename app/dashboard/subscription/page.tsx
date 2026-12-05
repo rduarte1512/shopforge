@@ -3,7 +3,7 @@
 import PlanComparison from '@/components/dashboard/PlanComparison';
 import { useState } from 'react';
 import ForgeTokenWallet from '@/components/dashboard/ForgeTokenWallet';
-import { tokenFormat } from '@/lib/plans';
+import { effectiveForgePlan, tokenFormat } from '@/lib/plans';
 import { Check, Zap, Star, Crown, Rocket, Building2, ShieldCheck, ArrowRight, Sparkles, Globe, Headphones, BarChart3, BadgePercent, CreditCard, LockKeyhole } from 'lucide-react';
 import { SUBSCRIPTION_PLANS, SubscriptionTier } from '@/lib/store';
 import { useAuth } from '@/lib/auth-context';
@@ -11,12 +11,14 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
 
 export default function SubscriptionPage() {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const router = useRouter();
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
 
+  const currentPlan = effectiveForgePlan(user?.subscriptionTier, user?.subscriptionStatus);
+  const currentRank = SUBSCRIPTION_PLANS.findIndex(p => p.id === currentPlan.id);
   const handleSelectPlan = (tier: SubscriptionTier) => {
-    if ((tier === user?.subscriptionTier && ['active','trialing'].includes(user.subscriptionStatus)) || (user && user.subscriptionTier !== 'STARTER' && ['active','trialing'].includes(user.subscriptionStatus))) return;
+    if (!user || loading || tier === currentPlan.id) return;
     router.push(`/dashboard/subscription/checkout?plan=${tier}&billing=${billingCycle}`);
   };
 
@@ -75,17 +77,17 @@ export default function SubscriptionPage() {
               transition={{ delay: 0.2 }}
               className="text-lg text-slate-300 font-medium max-w-2xl leading-relaxed"
             >
-              Escolhe o plano, paga com Stripe Checkout e quando voltares ao painel o teu plano fica ativado automaticamente na tua conta.
+              Escolhe o plano certo para o teu negócio. Confirma a alteração no ShopForge e começa a usar as novas funcionalidades de imediato.
             </motion.p>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/10 border border-white/10 text-sm font-bold text-slate-200">
                 <CreditCard className="w-4 h-4 text-emerald-300" />
-                Stripe seguro
+                Sem cobrança nesta fase
               </div>
               <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/10 border border-white/10 text-sm font-bold text-slate-200">
                 <LockKeyhole className="w-4 h-4 text-emerald-300" />
-                Plano ativado após pagamento
+                Ativação imediata
               </div>
               <div className="flex items-center gap-2 px-4 py-3 rounded-2xl bg-white/10 border border-white/10 text-sm font-bold text-slate-200">
                 <ShieldCheck className="w-4 h-4 text-emerald-300" />
@@ -105,7 +107,7 @@ export default function SubscriptionPage() {
                 <BadgePercent className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm text-slate-300 font-bold">Faturação</p>
+                <p className="text-sm text-slate-300 font-bold">Preços de referência</p>
                 <p className="text-xl font-black">Poupa 20% no anual</p>
               </div>
             </div>
@@ -126,7 +128,7 @@ export default function SubscriptionPage() {
             </div>
 
             <p className="text-xs text-slate-400 leading-relaxed">
-              O checkout vai abrir na Stripe. Depois do pagamento, validamos a sessão no servidor e atualizamos o teu plano na base de dados.
+              Compara os preços mensais e anuais. Nesta fase, a ativação é gratuita e não exige dados de pagamento.
             </p>
           </motion.div>
         </div>
@@ -134,10 +136,10 @@ export default function SubscriptionPage() {
 
       <ForgeTokenWallet history/>
       <PlanComparison/>
-      {user && user.subscriptionTier !== 'STARTER' && ['active','trialing'].includes(user.subscriptionStatus) && <p className="rounded-xl border border-border bg-card-bg p-4 text-sm text-text-secondary">A tua subscrição atual mantém o preço contratado. Para evitar uma segunda cobrança, a troca automática de planos pagos ainda não está disponível.</p>}
+      {user && currentPlan.id !== 'STARTER' && <section className="relative flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-card-bg p-5"><div><p className="text-xs font-bold uppercase tracking-wider text-text-muted">A tua subscrição</p><p className="mt-1 text-lg font-black text-text-primary">{currentPlan.name}</p><p className="text-sm text-text-secondary">Podes alterar ou cancelar o plano sem eliminar os teus dados.</p></div><button disabled={loading} onClick={() => handleSelectPlan('STARTER')} className="rounded-xl border border-border px-4 py-3 text-sm font-bold text-text-primary hover:bg-gray-100 dark:hover:bg-white/10 disabled:opacity-50">Cancelar subscrição</button></section>}
       <div className="relative grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-6">
         {SUBSCRIPTION_PLANS.map((plan, index) => {
-          const isCurrent = user?.subscriptionTier === plan.id && ['active','trialing'].includes(user.subscriptionStatus);
+          const isCurrent = Boolean(user) && currentPlan.id === plan.id;
           const isPro = plan.id === 'PRO';
           const displayedPrice = billingCycle === 'yearly' ? Math.round(plan.price * 0.8) : plan.price;
           const yearlyTotal = Math.round(plan.price * 12 * 0.8);
@@ -182,7 +184,7 @@ export default function SubscriptionPage() {
                     <span className="text-text-muted text-sm font-black">/mês</span>
                   </div>
                   {billingCycle === 'yearly' && !isFree && (
-                    <p className="text-[11px] text-emerald-600 dark:text-emerald-300 font-black">Cobrado €{yearlyTotal}/ano</p>
+                    <p className="text-[11px] text-emerald-600 dark:text-emerald-300 font-black">Preço de referência: €{yearlyTotal}/ano</p>
                   )}
                 </div>
 
@@ -201,20 +203,20 @@ export default function SubscriptionPage() {
 
               <button
                 onClick={() => handleSelectPlan(plan.id)}
-                disabled={isCurrent || isFree || Boolean(user && user.subscriptionTier !== 'STARTER' && ['active','trialing'].includes(user.subscriptionStatus))}
+                disabled={isCurrent || loading || !user}
                 className={`w-full mt-8 py-4 rounded-2xl font-black text-[14px] transition-all flex items-center justify-center gap-2 border-none cursor-pointer group ${
                   isCurrent
                     ? 'bg-gray-100 text-text-muted cursor-not-allowed dark:bg-white/[0.06]'
                     : isFree
-                    ? 'bg-gray-50 text-text-muted cursor-not-allowed dark:bg-white/[0.04]'
+                    ? 'bg-gray-100 text-text-primary hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/20'
                     : isPro
                     ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-200 dark:shadow-emerald-900/40 hover:scale-[1.02] active:scale-95'
                     : 'bg-slate-950 text-white hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200'
                 }`}
               >
-                {isCurrent ? 'Plano atual' : isFree ? 'Incluído grátis' : user && user.subscriptionTier !== 'STARTER' && ['active','trialing'].includes(user.subscriptionStatus) ? 'Troca indisponível' : (
+                {isCurrent ? 'Plano atual' : isFree ? 'Mudar para Starter' : (
                   <>
-                    Selecionar {plan.name}
+                    {index > currentRank ? 'Upgrade para' : 'Downgrade para'} {plan.name}
                     <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
                   </>
                 )}
@@ -241,7 +243,7 @@ export default function SubscriptionPage() {
               <ShieldCheck className="w-6 h-6 text-blue-400" />
             </div>
             <h4 className="font-bold text-lg">Segurança Máxima</h4>
-            <p className="text-slate-400 text-sm leading-relaxed">SSL incluído, sessão validada no backend e checkout seguro.</p>
+            <p className="text-slate-400 text-sm leading-relaxed">Sessão autenticada e alteração de plano validada no servidor.</p>
           </div>
           <div className="space-y-4">
             <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center backdrop-blur-sm border border-white/10">

@@ -26,6 +26,10 @@ function getPaymentMethodTypes(paymentMethod: CheckoutPaymentMethod) {
 }
 
 export async function POST(request: Request) {
+  if (process.env.SHOPFORGE_STRIPE_SUBSCRIPTIONS_ENABLED !== 'true') {
+    return NextResponse.json({ error: 'Os pagamentos de subscrições estão temporariamente desativados.' }, { status: 410 });
+  }
+
   try {
     const { userId } = await auth();
 

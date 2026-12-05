@@ -8,6 +8,10 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || 'sk_test_missing', {
 });
 
 export async function POST(request: Request) {
+  if (process.env.SHOPFORGE_STRIPE_SUBSCRIPTIONS_ENABLED !== 'true') {
+    return NextResponse.json({ error: 'Stripe subscription processing paused' }, { status: 503 });
+  }
+
   if (!process.env.STRIPE_SECRET_KEY || !process.env.STRIPE_WEBHOOK_SECRET) {
     return NextResponse.json({ error: 'Stripe webhook is not configured' }, { status: 500 });
   }
