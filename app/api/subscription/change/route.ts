@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { auth, currentUser } from '@clerk/nextjs/server';
 import { revalidatePath } from 'next/cache';
 import { activateSubscription, isValidSubscriptionTier, mapProfileRowToAuthUser } from '@/lib/subscription-db';
+import { validMethodForPlan } from '@/lib/subscription-payment-methods';
 import { syncClerkSubscriptionMetadata } from '@/lib/clerk-metadata';
 
 // Temporary no-charge access. Only the authenticated account can change its own plan.
@@ -14,6 +15,9 @@ export async function POST(request: Request) {
     }
     const body = await request.json().catch(() => null);
     if (!isValidSubscriptionTier(body?.planId)) return NextResponse.json({error:'Plano inválido.'},{status:400});
+    if (!validMethodForPlan(body.planId, body.paymentMethod)) return NextResponse.json({error:'Seleciona um método de pagamento válido.'},{status:400});
+    // Reject unexpected fields, including any attempted payment credentials.
+    if (Object.keys(body).some(key => key !== 'planId' && key !== 'paymentMethod')) return NextResponse.json({error:'Pedido inválido.'},{status:400});
     const account = await currentUser();
     if (!account || account.id !== userId) return NextResponse.json({error:'Conta indisponível.'},{status:401});
     const profile = await activateSubscription({
