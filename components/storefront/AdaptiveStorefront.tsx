@@ -5,6 +5,9 @@ import Image from 'next/image';
 import { useMemo, useState } from 'react';
 import { ArrowRight, Check, ChevronDown, CreditCard, Headphones, Menu, PackageCheck, Scale, ShieldCheck, ShoppingBag, ShoppingCart, Sparkles, Star, X } from 'lucide-react';
 import { getProductSmartImage } from '@/lib/smart-images';
+import { StoreAccountWidget } from '@/components/storefront/StoreAccountWidget';
+import { openStoreTrafficPreferences } from '@/components/storefront/StoreTrafficTracker';
+import { useCart } from '@/components/CartProvider';
 
 type Props = {
   store: any;
@@ -38,6 +41,7 @@ export default function AdaptiveStorefront({
 }: Props) {
   const [category, setCategory] = useState('Todos');
   const [menuOpen, setMenuOpen] = useState(false);
+  const { cartCount } = useCart();
   const colors = customization.colors || {};
   const accent = colors.accent || store.primary_color || '#008060';
   const foreground = colors.text || '#152432';
@@ -228,20 +232,20 @@ export default function AdaptiveStorefront({
     return null;
   }
 
-  return <div className="min-h-screen overflow-x-hidden" style={{ backgroundColor: background, color: foreground, fontFamily: customization.fonts?.body || 'Inter' }}>
+  return <div className="min-h-screen overflow-x-clip" style={{ backgroundColor: background, color: foreground, fontFamily: customization.fonts?.body || 'Inter' }}>
     <div className="px-4 py-2 text-center text-[11px] font-semibold tracking-wider" style={{ backgroundColor: accent, color: contrastOn(accent) }}>{customization.announcementText || 'Descobre a nossa coleção'}</div>
     <header className={customization.header?.sticky ? 'sticky top-0 z-40 border-b backdrop-blur-xl' : 'relative z-40 border-b'} style={{ borderColor: border, backgroundColor: dark ? 'rgba(10,18,36,.94)' : 'rgba(255,255,255,.95)' }}>
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
+      <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:gap-5 sm:px-8">
         <Link href={'/s/' + store.domain} className="flex min-w-0 items-center gap-2 text-lg font-bold tracking-tight" style={{ fontFamily: heading }}><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg" style={buttonStyle}><ShoppingBag className="h-5 w-5" /></span><span className="truncate">{brand}</span></Link>
-        <nav className="hidden items-center gap-7 text-sm font-semibold md:flex"><button onClick={navToProducts}>Coleção</button><button onClick={() => document.getElementById('sobre')?.scrollIntoView({ behavior: 'smooth' })}>Sobre</button><Link href={'/s/' + store.domain + '/cart'}>Carrinho</Link></nav>
-        <div className="flex items-center gap-3"><select aria-label="Moeda" value={currency} onChange={event => setCurrency(event.target.value)} className="max-w-[86px] rounded-lg border bg-transparent px-2 py-2 text-xs font-semibold" style={{ borderColor: border }}>{availableCurrencies.map(item => <option key={item} value={item} className="text-slate-900">{item}</option>)}</select><Link aria-label="Carrinho" href={'/s/' + store.domain + '/cart'} className="relative rounded-lg p-2"><ShoppingCart className="h-6 w-6" /></Link><button className="rounded-lg p-2 md:hidden" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button></div>
+        <nav className="hidden items-center gap-6 text-sm font-semibold xl:flex"><button onClick={navToProducts}>Coleção</button><button onClick={() => document.getElementById('sobre')?.scrollIntoView({ behavior: 'smooth' })}>Sobre</button><Link href={'/s/' + store.domain + '/cart'}>Carrinho</Link></nav>
+        <div className="flex shrink-0 items-center gap-1 sm:gap-3"><StoreAccountWidget store={store} accentColor={accent} compact /><select aria-label="Moeda" value={currency} onChange={event => setCurrency(event.target.value)} className="max-w-[72px] rounded-lg border bg-transparent px-1.5 py-2 text-xs font-semibold sm:max-w-[86px] sm:px-2" style={{ borderColor: border }}>{availableCurrencies.map(item => <option key={item} value={item} className="text-slate-900">{item}</option>)}</select><Link aria-label="Carrinho" href={'/s/' + store.domain + '/cart'} className="relative rounded-lg p-2"><ShoppingCart className="h-5 w-5 sm:h-6 sm:w-6" />{cartCount > 0 && <span className="absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full px-1 text-[10px] font-bold" style={buttonStyle}>{cartCount}</span>}</Link><button className="rounded-lg p-1.5 xl:hidden" aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}</button></div>
       </div>
-      {menuOpen && <div className="flex flex-col gap-3 border-t px-6 py-5 md:hidden" style={{ borderColor: border }}><button className="text-left" onClick={() => {setMenuOpen(false);navToProducts()}}>Coleção</button><button className="text-left" onClick={() => {setMenuOpen(false);document.getElementById('sobre')?.scrollIntoView({ behavior: 'smooth' })}}>Sobre</button><Link href={'/s/' + store.domain + '/cart'}>Carrinho</Link></div>}
+      {menuOpen && <div className="flex flex-col gap-3 border-t px-6 py-5 xl:hidden" style={{ borderColor: border }}><button className="text-left" onClick={() => {setMenuOpen(false);navToProducts()}}>Coleção</button><button className="text-left" onClick={() => {setMenuOpen(false);document.getElementById('sobre')?.scrollIntoView({ behavior: 'smooth' })}}>Sobre</button><Link href={'/s/' + store.domain + '/cart'}>Carrinho</Link></div>}
     </header>
 
     <main>{sections.map((section: any, i: number) => <Section key={section.id || i} section={section} />)}</main>
 
-    <footer className="border-t px-6 py-12" style={{ borderColor: border, backgroundColor: surface }}><div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row"><div><p className="text-xl font-bold" style={{ fontFamily: heading }}>{brand}</p><p className="mt-2 max-w-md text-sm" style={{ color: muted }}>{store.description || 'Loja online'}</p></div><div className="flex flex-wrap items-center gap-4 text-sm" style={{ color: muted }}><Link href={'/s/' + store.domain + '/cart'}>Carrinho</Link><span>Loja criada com ShopForge</span></div></div></footer>
+    <footer className="border-t px-6 py-12" style={{ borderColor: border, backgroundColor: surface }}><div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row"><div><p className="text-xl font-bold" style={{ fontFamily: heading }}>{brand}</p><p className="mt-2 max-w-md text-sm" style={{ color: muted }}>{store.description || 'Loja online'}</p></div><div className="flex flex-wrap items-center gap-4 text-sm" style={{ color: muted }}><Link href={'/s/' + store.domain + '/cart'}>Carrinho</Link><span>Loja criada com ShopForge</span><button type="button" onClick={openStoreTrafficPreferences} className="underline underline-offset-4">Preferências de privacidade</button></div></div></footer>
 
     {comparisonIds.length > 0 && <div className="fixed bottom-4 left-1/2 z-50 flex w-[min(95%,420px)] -translate-x-1/2 items-center justify-between gap-3 rounded-xl bg-slate-950 p-4 text-white shadow-2xl"><span className="text-sm font-semibold">{comparisonIds.length} para comparar</span><Link href={'/s/' + store.domain + '/compare'} className="rounded-lg bg-white px-4 py-2 text-sm font-bold text-slate-900">Comparar</Link><button aria-label="Limpar comparação" onClick={clearComparison}><X className="h-5 w-5" /></button></div>}
   </div>;

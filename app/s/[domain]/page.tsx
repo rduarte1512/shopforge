@@ -2,6 +2,8 @@
 
 import { getProductSmartImage } from '@/lib/smart-images';
 import AdaptiveStorefront from '@/components/storefront/AdaptiveStorefront';
+import { StoreAccountWidget } from '@/components/storefront/StoreAccountWidget';
+import { openStoreTrafficPreferences } from '@/components/storefront/StoreTrafficTracker';
 import { useForgePilotExperiment } from '@/hooks/useForgePilotExperiment';
 
 import { getStorefrontDataAction } from '@/lib/actions';
@@ -135,7 +137,7 @@ export default function StorefrontHomePage() {
   const [loading, setLoading] = useState(true);
   const [selectedCategory, setSelectedCategory] = useState('Todos');
 
-  const { addItem } = useCart();
+  const { addItem, cartCount } = useCart();
   const { formatPrice, currency, setCurrency, availableCurrencies } = useCurrency();
   const { productIds: comparisonIds, addProduct, removeProduct, isInComparison, clearComparison } = useComparisonStore();
   const fetchedRef = useRef(false);
@@ -294,7 +296,7 @@ export default function StorefrontHomePage() {
   }
 
   return (
-    <div className="min-h-screen overflow-hidden" style={{ backgroundColor: colors.background, color: colors.text, fontFamily: fonts.body }}>
+    <div className="min-h-screen overflow-x-clip" style={{ backgroundColor: colors.background, color: colors.text, fontFamily: fonts.body }}>
       <div className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950 px-4 py-2 text-white">
         <div className="mx-auto flex max-w-7xl items-center justify-center gap-3 text-center text-[11px] font-black uppercase tracking-[0.22em] text-white/75">
           <Sparkles className="h-3.5 w-3.5" style={{ color: colors.accent }} />
@@ -306,26 +308,28 @@ export default function StorefrontHomePage() {
         className={`${header.sticky ? 'fixed top-8' : 'relative mt-8'} left-0 right-0 z-40 border-b border-black/5 bg-white/75 px-6 py-4 shadow-sm backdrop-blur-xl transition-all`}
         style={{ height: `${header.height}px`, display: 'flex', alignItems: 'center' }}
       >
-        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-6">
-          <Link href={`/s/${store.domain}`} className={`flex items-center gap-3 ${header.logoPosition === 'center' ? 'flex-1 justify-center' : ''}`}>
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl text-white shadow-lg" style={{ backgroundColor: colors.accent }}>
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 sm:gap-4">
+          <Link href={`/s/${store.domain}`} className={`flex min-w-0 items-center gap-2 sm:gap-3 ${header.logoPosition === 'center' ? 'flex-1 justify-center' : ''}`}>
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-white shadow-lg" style={{ backgroundColor: colors.accent }}>
               <ShoppingBag className="h-5 w-5" />
             </span>
-            <span className="text-xl font-black tracking-tight text-slate-950">{store.name}</span>
+            <span className="truncate text-sm sm:text-xl font-black tracking-tight text-slate-950">{store.name}</span>
           </Link>
 
-          <nav className="hidden items-center gap-8 text-sm font-black text-slate-500 md:flex">
+          <nav className="hidden items-center gap-6 text-sm font-black text-slate-500 xl:flex">
             <button onClick={() => document.getElementById('produtos')?.scrollIntoView({ behavior: 'smooth' })} className="transition-colors hover:text-slate-950">Coleção</button>
             <button onClick={() => document.getElementById('sobre')?.scrollIntoView({ behavior: 'smooth' })} className="transition-colors hover:text-slate-950">Sobre</button>
             <Link href={`/s/${store.domain}/cart`} className="transition-colors hover:text-slate-950">Carrinho</Link>
           </nav>
 
-          <div className="flex items-center gap-3">
-            <select value={currency} onChange={(event) => setCurrency(event.target.value)} className="rounded-full border-none bg-slate-100 px-4 py-2 text-xs font-black text-slate-700 focus:ring-2 focus:ring-black/5">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+            <StoreAccountWidget store={store} accentColor={colors.accent} compact />
+            <select aria-label="Moeda" value={currency} onChange={(event) => setCurrency(event.target.value)} className="max-w-[72px] rounded-full border-none bg-slate-100 px-2 sm:px-4 py-2 text-xs font-black text-slate-700 focus:ring-2 focus:ring-black/5">
               {availableCurrencies.map((item) => <option key={item} value={item}>{item}</option>)}
             </select>
-            <Link href={`/s/${store.domain}/cart`} className="relative flex h-11 w-11 items-center justify-center rounded-full bg-slate-950 text-white shadow-xl">
+            <Link href={`/s/${store.domain}/cart`} aria-label="Carrinho" className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-950 text-white shadow-xl sm:h-11 sm:w-11">
               <ShoppingCart className="h-5 w-5" />
+              {cartCount > 0 && <span className="absolute -right-1 -top-1 grid min-h-5 min-w-5 place-items-center rounded-full px-1 text-[10px] font-bold text-white" style={{backgroundColor: colors.accent}}>{cartCount}</span>}
             </Link>
           </div>
         </div>
@@ -532,6 +536,7 @@ export default function StorefrontHomePage() {
             <span>Pagamento seguro</span>
             <span>·</span>
             <span>ShopForge</span>
+            <button type="button" onClick={openStoreTrafficPreferences} className="underline underline-offset-4">Preferências de privacidade</button>
           </div>
         </div>
       </footer>

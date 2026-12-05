@@ -1,7 +1,7 @@
 'use client';
 
 import { getStorefrontDataAction } from '@/lib/actions';
-import { useParams } from 'next/navigation';
+import { useParams, useSelectedLayoutSegment } from 'next/navigation';
 import Link from 'next/link';
 import { Loader2, ShoppingCart } from 'lucide-react';
 import { useState, ReactNode, useEffect } from 'react';
@@ -11,6 +11,8 @@ import StoreTrafficTracker, { openStoreTrafficPreferences } from '@/components/s
 
 function StoreLayoutInner({ children, store }: { children: ReactNode, store: any }) {
   const { cartCount } = useCart();
+  // The storefront homepage owns its themed header and footer (both engines).
+  const isHome = useSelectedLayoutSegment() === null;
   const isDark = store.theme === 'dark';
 
   useEffect(() => {
@@ -30,16 +32,14 @@ function StoreLayoutInner({ children, store }: { children: ReactNode, store: any
       style={isDark ? { '--primary': store.primary_color, color: 'white' } as any : { '--primary': store.primary_color } as any}
     >
       <StoreTrafficTracker storeId={store.id} domain={store.domain} />
-      <header className="border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }}>
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <Link href={`/s/${store.domain}`} className="text-2xl font-bold tracking-tight">
+      {!isHome && <header className="relative z-40 border-b" style={{ borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)' }}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 min-h-20 py-3 flex items-center justify-between gap-3">
+          <Link href={`/s/${store.domain}`} className="min-w-0 truncate text-lg sm:text-2xl font-bold tracking-tight">
             {store.name}
           </Link>
-          <div className="flex items-center gap-4">
-            <div className="hidden lg:block">
-              <StoreAccountWidget store={store} accentColor={store.primary_color} />
-            </div>
-            <Link href={`/s/${store.domain}/cart`} className="relative p-2">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4">
+            <StoreAccountWidget store={store} accentColor={store.primary_color} />
+            <Link href={`/s/${store.domain}/cart`} aria-label="Carrinho" className="relative p-2">
               <ShoppingCart className="w-6 h-6" />
               {cartCount > 0 && (
                 <span 
@@ -52,24 +52,14 @@ function StoreLayoutInner({ children, store }: { children: ReactNode, store: any
             </Link>
           </div>
         </div>
-      </header>
+      </header>}
 
-      <div className="fixed right-24 top-[45px] z-[95] block lg:hidden">
-        <StoreAccountWidget store={store} accentColor={store.primary_color} />
-      </div>
+      {isHome ? <div className="flex-1">{children}</div> : <main className="flex-1">{children}</main>}
 
-      <div className="fixed right-[150px] top-[45px] z-[95] hidden xl:block">
-        <StoreAccountWidget store={store} accentColor={store.primary_color} />
-      </div>
-      
-      <main className="flex-1">
-        {children}
-      </main>
-
-      <footer className="py-12 text-center" style={{ borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}` }}>
+      {!isHome && <footer className="py-12 text-center" style={{ borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}` }}>
         <p className="opacity-60 text-sm">© {new Date().getFullYear()} {store.name}. Powered by ShopForge.</p>
         <button type="button" onClick={openStoreTrafficPreferences} className="mt-3 text-xs underline underline-offset-4 opacity-60 hover:opacity-100">Preferências de privacidade</button>
-      </footer>
+      </footer>}
     </div>
   );
 }

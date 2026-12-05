@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { ChevronDown, LogOut, UserPlus, UserRound, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 function readStoreCustomer(storeId: string) {
   try {
@@ -13,7 +14,7 @@ function readStoreCustomer(storeId: string) {
   }
 }
 
-export function StoreAccountWidget({ store, accentColor }: { store: any; accentColor?: string }) {
+export function StoreAccountWidget({ store, accentColor, compact = false }: { store: any; accentColor?: string; compact?: boolean }) {
   const accountsEnabled = store?.customization?.accounts?.enabled !== false;
   const color = accentColor || store?.primary_color || '#111827';
   const [customer, setCustomer] = useState<any>(null);
@@ -82,23 +83,26 @@ export function StoreAccountWidget({ store, accentColor }: { store: any; accentC
         {customer ? (
           <button
             onClick={() => setOpen(!open)}
-            className="flex items-center gap-2 rounded-full border border-black/5 bg-white px-3 py-2 text-slate-950 shadow-sm transition-all hover:shadow-md"
+            aria-label="Conta da loja"
+            aria-expanded={open}
+            className={`flex items-center gap-1 rounded-full border border-black/5 bg-white py-1.5 text-slate-950 shadow-sm transition-all hover:shadow-md ${compact ? 'px-1.5 sm:px-3' : 'px-3'}`}
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-black text-white" style={{ backgroundColor: color }}>
               {String(customer.name || customer.email || 'C').charAt(0).toUpperCase()}
             </span>
-            <span className="hidden max-w-[120px] truncate text-xs font-black sm:inline">{customer.name || 'Conta'}</span>
+            <span className={`hidden max-w-[120px] truncate text-xs font-black ${compact ? 'xl:inline' : 'sm:inline'}`}>{customer.name || 'Conta'}</span>
             <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${open ? 'rotate-180' : ''}`} />
           </button>
         ) : (
           <Link
             href={`/s/${store.domain}/account`}
-            className="flex items-center gap-2 rounded-full px-4 py-2.5 text-xs font-black text-white shadow-lg transition-all hover:scale-[1.02]"
+            aria-label="Criar conta / Login"
+            className={`flex shrink-0 items-center gap-2 rounded-full py-2.5 text-xs font-black text-white shadow-lg transition-all hover:scale-[1.02] ${compact ? 'px-2.5 xl:px-4' : 'px-3 sm:px-4'}`}
             style={{ backgroundColor: color }}
           >
             <UserPlus className="h-4 w-4" />
-            <span className="hidden lg:inline">Criar conta / Login</span>
-            <span className="lg:hidden">Login</span>
+            <span className={`hidden ${compact ? 'xl:inline' : 'lg:inline'}`}>Criar conta / Login</span>
+            {!compact && <span className="lg:hidden">Login</span>}
           </Link>
         )}
 
@@ -121,7 +125,7 @@ export function StoreAccountWidget({ store, accentColor }: { store: any; accentC
         )}
       </div>
 
-      {showPopup && !customer && (
+      {showPopup && !customer && typeof document !== 'undefined' && createPortal(
         <div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/30 p-4 backdrop-blur-sm sm:items-center">
           <div className="w-full max-w-md overflow-hidden rounded-[2rem] border border-white/60 bg-white text-slate-950 shadow-2xl animate-in fade-in zoom-in-95 slide-in-from-bottom-4 duration-300">
             <div className="relative p-6">
@@ -142,7 +146,7 @@ export function StoreAccountWidget({ store, accentColor }: { store: any; accentC
               </div>
             </div>
           </div>
-        </div>
+        </div>, document.body
       )}
     </>
   );

@@ -35,3 +35,17 @@ assert(malformed.sections.some(s=>s.type==='hero'));
 assert(malformed.sections.some(s=>s.type==='products'));
 assert(!malformed.sections.some(s=>s.type==='image' && s.content.url.includes('evil.example')));
 console.log('PASS: 6 layouts distintos, secções IA ordenadas, variantes visuais e validação de blocos.');
+
+// A storefront home owns its themed chrome; nested routes use the shared layout.
+const sharedLayout=fs.readFileSync(path.join(__dirname,'../app/s/[domain]/layout.tsx'),'utf8');
+const legacyHome=fs.readFileSync(path.join(__dirname,'../app/s/[domain]/page.tsx'),'utf8');
+const adaptiveHome=fs.readFileSync(path.join(__dirname,'../components/storefront/AdaptiveStorefront.tsx'),'utf8');
+assert(sharedLayout.includes('useSelectedLayoutSegment() === null'));
+assert(sharedLayout.includes('{!isHome && <header'));
+assert(sharedLayout.includes('{!isHome && <footer'));
+for(const source of [sharedLayout,legacyHome,adaptiveHome]){
+ assert.equal((source.match(/<StoreAccountWidget\b/g)||[]).length,1);
+ assert(source.includes('cartCount > 0'));
+ assert(source.includes('openStoreTrafficPreferences'));
+}
+console.log('PASS: one storefront navigation/account instance per page, themed home footer and cart count.');
