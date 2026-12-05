@@ -4,7 +4,7 @@ import { useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import SubscriptionPaymentMethods from '@/components/dashboard/SubscriptionPaymentMethods';
-import { PAYMENT_METHODS, type PaymentMethod, type TestCard, EMPTY_TEST_CARD, validTestCard } from '@/lib/subscription-payment-methods';
+import { PAYMENT_METHODS, type PaymentMethod, type TestCard, EMPTY_TEST_CARD, validTestCard, simulatedSubscriptionTotals, SIMULATED_VAT_PERCENT } from '@/lib/subscription-payment-methods';
 import { getPlan, effectiveForgePlan, SUBSCRIPTION_PLANS, tokenFormat } from '@/lib/plans';
 import { ArrowLeft, ArrowRight, ShieldCheck, CheckCircle2, Loader2, Sparkles, AlertCircle, UserRound, LockKeyhole, Zap } from 'lucide-react';
 
@@ -27,6 +27,8 @@ function CheckoutContent() {
   const cardReady = paymentMethod !== 'card' || validTestCard(testCard);
 
   if (!plan) return <div className="mx-auto max-w-lg rounded-3xl border border-border bg-card-bg p-8 text-center"><AlertCircle className="mx-auto mb-4 text-amber-500" size={36}/><h1 className="text-2xl font-black">Plano não encontrado</h1><button onClick={() => router.push('/dashboard/subscription')} className="mt-6 rounded-xl bg-slate-950 px-5 py-3 text-white dark:bg-white dark:text-slate-950">Voltar aos planos</button></div>;
+
+  const totals = simulatedSubscriptionTotals(plan.price, yearly && !cancel);
 
   const confirm = async () => {
     if (processing || loading || !user || same || (!cancel && (!paymentMethod || !cardReady))) return;
@@ -65,10 +67,15 @@ function CheckoutContent() {
       </div>
       <aside className="rounded-[30px] border border-border bg-card-bg p-6 shadow-lg lg:sticky lg:top-24 md:p-8">
         <div className="flex items-start justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-widest text-text-muted">Resumo do plano</p><h2 className="mt-2 text-3xl font-black">{plan.name}</h2><p className="mt-2 text-sm leading-relaxed text-text-secondary">{plan.description}</p></div><div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-emerald-500/10 text-emerald-600"><Zap size={24}/></div></div>
-        <div className="mt-6 rounded-2xl border border-border p-4"><p className="text-xs text-text-muted">Preço de referência {yearly && !cancel?'anual':'mensal'}</p><p className="mt-1 text-xl font-black">{money(yearly&&!cancel?plan.price*12*.8:plan.price)}<span className="ml-1 text-xs font-medium text-text-muted">/{yearly&&!cancel?'ano':'mês'}</span></p><p className="mt-2 text-xs text-text-muted">Sem cobrança nesta fase.</p></div>
+        <div className="mt-6 rounded-2xl border border-border p-4"><p className="text-xs text-text-muted">Preço do plano sem IVA ({yearly && !cancel?'anual':'mensal'})</p><p className="mt-1 text-xl font-black">{money(totals.subtotalCents/100)}<span className="ml-1 text-xs font-medium text-text-muted">/{yearly&&!cancel?'ano':'mês'}</span></p><p className="mt-2 text-xs text-text-muted">Sem cobrança nesta fase.</p></div>
         <div className="mt-5 space-y-3"><div className="flex items-center gap-2 text-sm font-bold"><CheckCircle2 className="shrink-0 text-emerald-500" size={17}/>{tokenFormat(plan.tokens)} tokens ForgePilot por mês</div>{plan.features.map(feature=><div key={feature} className="flex items-start gap-2 text-sm text-text-secondary"><CheckCircle2 className="mt-0.5 shrink-0 text-emerald-500" size={16}/>{feature}</div>)}</div>
         {!cancel && <div className="mt-5 flex items-center justify-between gap-3 rounded-xl border border-border p-3 text-sm"><span className="text-text-muted">Método escolhido</span><span className="text-right font-bold">{PAYMENT_METHODS.find(method=>method.id===paymentMethod)?.name ?? 'Por selecionar'}</span></div>}
-        <div className="my-6 flex items-end justify-between border-t border-border pt-5"><div><p className="text-sm font-bold">A pagar agora</p><p className="mt-1 text-xs text-text-muted">Ativação imediata</p></div><p className="text-4xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">{money(0)}</p></div>
+        <div className="my-6 space-y-3 border-t border-border pt-5">
+          <div className="flex items-center justify-between gap-3 text-sm"><span className="text-text-muted">Subtotal</span><span className="font-semibold tabular-nums">{money(totals.subtotalCents/100)}</span></div>
+          <div className="flex items-center justify-between gap-3 text-sm"><span className="text-text-muted">IVA ({SIMULATED_VAT_PERCENT}%)</span><span className="font-semibold tabular-nums">{money(totals.vatCents/100)}</span></div>
+          <div className="flex items-end justify-between gap-3 border-t border-border pt-4"><div><p className="text-sm font-bold">{cancel?'Total':'A pagar agora (simulado)'}</p><p className="mt-1 text-xs text-text-muted">IVA incluído</p></div><p className="text-3xl font-black tracking-tight text-emerald-600 tabular-nums dark:text-emerald-400">{money(totals.totalCents/100)}</p></div>
+          <p className="text-xs leading-relaxed text-text-muted">IVA de referência de Portugal continental. Nenhum valor será cobrado nesta confirmação.</p>
+        </div>
         {error && <p role="alert" className="mb-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-300">{error}</p>}
         <button disabled={processing||loading||!user||same||(!cancel&&(!paymentMethod||!cardReady))} onClick={confirm} className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-4 font-bold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-50">{processing?<><Loader2 className="animate-spin" size={19}/> A confirmar...</>:same?'Plano já ativo':!cancel&&!paymentMethod?'Seleciona um método':!cancel&&!cardReady?'Completa os dados do cartão de teste':<>{cancel?'Confirmar cancelamento':downgrade?'Confirmar alteração':'Confirmar subscrição'}<ArrowRight size={19}/></>}</button>
         <p className="mt-4 flex items-center justify-center gap-2 text-xs text-text-muted"><LockKeyhole size={14}/> Alteração associada à tua conta</p>

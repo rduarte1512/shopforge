@@ -39,3 +39,11 @@ export function validTestCard(card:TestCard,now=new Date()) {
  const month=Number(expiry[1]),year=2000+Number(expiry[2]);
  return year>now.getFullYear()||(year===now.getFullYear()&&month>=now.getMonth()+1);
 }
+
+// Illustrative pricing for mainland Portugal only; no actual VAT or charge is collected.
+export const SIMULATED_VAT_PERCENT = 23;
+export function simulatedSubscriptionTotals(monthlyPrice:number,yearly:boolean) {
+ const subtotalCents = Math.round(monthlyPrice * 100 * (yearly ? 12 * 0.8 : 1));
+ const vatCents = Math.round(subtotalCents * SIMULATED_VAT_PERCENT / 100);
+ return {subtotalCents,vatCents,totalCents:subtotalCents+vatCents};
+}
