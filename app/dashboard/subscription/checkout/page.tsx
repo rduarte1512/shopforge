@@ -72,7 +72,7 @@ function CheckoutContent() {
         <div className="my-6 space-y-3 border-t border-border pt-5">
           <div className="flex items-center justify-between gap-3 text-sm"><span className="text-text-muted">Subtotal</span><span className="font-semibold tabular-nums">{money(totals.subtotalCents/100)}</span></div>
           <div className="flex items-center justify-between gap-3 text-sm"><span className="text-text-muted">IVA ({SIMULATED_VAT_PERCENT}%)</span><span className="font-semibold tabular-nums">{money(totals.vatCents/100)}</span></div>
-          <div className="flex items-end justify-between gap-3 border-t border-border pt-4"><div><p className="text-sm font-bold">{cancel?'Total':'A pagar agora (simulado)'}</p><p className="mt-1 text-xs text-text-muted">IVA incluído</p></div><p className="text-3xl font-black tracking-tight text-emerald-600 tabular-nums dark:text-emerald-400">{money(totals.totalCents/100)}</p></div>
+          <div className="flex items-end justify-between gap-3 border-t border-border pt-4"><div><p className="text-sm font-bold">{cancel?'Total':'A pagar agora'}</p><p className="mt-1 text-xs text-text-muted">IVA incluído</p></div><p className="text-3xl font-black tracking-tight text-emerald-600 tabular-nums dark:text-emerald-400">{money(totals.totalCents/100)}</p></div>
           <p className="text-xs leading-relaxed text-text-muted">IVA de referência de Portugal continental. Nenhum valor será cobrado nesta confirmação.</p>
         </div>
         {error && <p role="alert" className="mb-4 rounded-xl border border-red-500/20 bg-red-500/10 p-3 text-sm text-red-600 dark:text-red-300">{error}</p>}

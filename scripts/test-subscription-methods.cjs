@@ -21,7 +21,8 @@ assert(component.includes('onChange={event=>changeNumber(event.target.value)}'))
 assert(component.includes('testCardPrefix(digits)'));
 assert(!component.includes('<strong>Ambiente de simulação.</strong>'));
 assert(component.includes('Não introduzas dados reais.'));
-assert(checkout.includes('A pagar agora (simulado)'));
+assert(checkout.includes("'A pagar agora'"));
+assert(!checkout.includes('A pagar agora (simulado)'));
 assert(checkout.includes('Nenhum valor será cobrado'));
 const {simulatedSubscriptionTotals,SIMULATED_VAT_PERCENT}=ctx.exports;
 assert.equal(SIMULATED_VAT_PERCENT,23);
