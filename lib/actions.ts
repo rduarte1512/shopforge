@@ -479,49 +479,6 @@ export async function getStorefrontDataAction(domain: string) {
 }
 
 // CHECKOUT ACTIONS
-export async function createOrderAction(orderData: any, items: any[]) {
-  try {
-    const { sql } = await import('@vercel/postgres');
-    
-    // 1. Inserir a encomenda
-    const { rows: orderRows } = await sql`
-      INSERT INTO orders (
-        store_id, customer_name, customer_email, status, total, subtotal, 
-        shipping_cost, discount_amount, coupon_id, shipping_method_id, 
-        currency, payment_method_id, payment_method_type, payment_instructions,
-        affiliate_link_id
-      ) VALUES (
-        ${orderData.store_id}, ${orderData.customer_name}, ${orderData.customer_email}, 
-        ${orderData.status}, ${orderData.total}, ${orderData.subtotal}, 
-        ${orderData.shipping_cost}, ${orderData.discount_amount}, ${orderData.coupon_id}, 
-        ${orderData.shipping_method_id}, ${orderData.currency}, ${orderData.payment_method_id}, 
-        ${orderData.payment_method_type}, ${orderData.payment_instructions},
-        ${orderData.affiliate_link_id}
-      ) RETURNING id
-    `;
-    
-    const orderId = orderRows[0].id;
-
-    // 2. Inserir os itens da encomenda
-    for (const item of items) {
-      await sql`
-        INSERT INTO order_items (order_id, product_id, quantity, price)
-        VALUES (${orderId}, ${item.product_id}, ${item.quantity}, ${item.price})
-      `;
-    }
-
-    // 3. Incrementar contadores se necessário
-    if (orderData.coupon_id) {
-      await sql`UPDATE coupons SET used_count = used_count + 1 WHERE id = ${orderData.coupon_id}`;
-    }
-
-    return { id: orderId };
-  } catch (error) {
-    console.error('Error creating order:', error);
-    throw error;
-  }
-}
-
 export async function checkCouponAction(storeId: string, code: string) {
   try {
     const { sql } = await import('@vercel/postgres');
@@ -531,6 +488,7 @@ export async function checkCouponAction(storeId: string, code: string) {
       AND code = ${code.toUpperCase()} 
       AND active = true 
       AND (expiry_date IS NULL OR expiry_date > NOW())
+      AND (max_uses IS NULL OR COALESCE(used_count, 0) < max_uses)
       LIMIT 1
     `;
     return rows[0];

@@ -12,7 +12,7 @@ export interface Plan {
 }
 export const FORGE_TOKEN_COSTS = { chat: 5, brand: 10, draft: 15, batch: 30 } as const;
 export type ForgeOperation = keyof typeof FORGE_TOKEN_COSTS;
-export const FORGE_OPERATION_LABELS: Record<ForgeOperation,string> = {chat:'Pergunta ao Copilot',brand:'Identidade de marca',draft:'Texto de marketing / produto',batch:'Plano de alterações'};
+export const FORGE_OPERATION_LABELS: Record<ForgeOperation,string> = {chat:'Copilot / melhoria de produto',brand:'Identidade de marca',draft:'Texto de marketing / produto',batch:'Plano de alterações'};
 export const SUBSCRIPTION_PLANS: Plan[] = [
   {id:'STARTER',name:'Starter',description:'Experimenta a plataforma e lança a tua primeira loja.',price:0,interval:'monthly',tokens:100,limits:{stores:1,products:50},features:['1 loja ativa','Até 50 produtos','Editor visual manual','Gestão de encomendas e clientes','Copilot limitado (até 20 perguntas/mês)']},
   {id:'GROWTH',name:'Growth',description:'Para marcas que querem começar a vender e crescer.',price:25,interval:'monthly',tokens:1000,limits:{stores:3,products:500},features:['Até 3 lojas','Até 500 produtos','Promoções e recuperação de carrinhos','Growth Lab e diagnóstico','IA de produtos e identidade de marca']},
@@ -50,7 +50,7 @@ export function featureForPath(path:string):PlanFeature|undefined{
  return modules[path.split('/')[2]];
 }
 export function featureForForgeTab(tab:string):PlanFeature|undefined{
- const tabs:Record<string,PlanFeature>={overview:'actions',actions:'actions',intelligence:'actions',autopilot:'autopilot',experiments:'experiments',marketing:'marketing',business:'actions',insights:'diagnostics',brand:'brand',history:'actions',growth:'traffic'};
+ const tabs:Record<string,PlanFeature>={overview:'actions',actions:'actions',intelligence:'actions',autopilot:'autopilot',experiments:'experiments',marketing:'marketing',business:'actions',insights:'diagnostics',brand:'brand',history:'actions',growth:'traffic',productCopy:'aiProducts'};
  return tabs[tab];
 }
 export const FORGE_OPERATION_FEATURE:Partial<Record<ForgeOperation,PlanFeature>>={brand:'brand',draft:'marketing',batch:'actions'};

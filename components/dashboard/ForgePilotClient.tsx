@@ -6,6 +6,7 @@ import PlanUpgrade from './PlanUpgrade';
 import { LockKeyhole } from 'lucide-react';
 import Link from 'next/link';
 import ForgeTokenWallet from './ForgeTokenWallet';
+import ForgePilotProductCopy from './ForgePilotProductCopy';
 import { useEffect, useState } from 'react';
 import { Activity, ArrowRight, ArrowUpRight, BadgeCheck, BrainCircuit, Check, CheckCircle2, ChevronRight, Clock3, Eye, FlaskConical, History, Lightbulb, Loader2, Package, Palette, RotateCcw, ShieldCheck, Sparkles, TrendingUp, WandSparkles, X } from 'lucide-react';
 import {
@@ -24,7 +25,7 @@ import ForgePilotCommand, { type CommandMode } from '@/components/dashboard/Forg
 import { forgePilotAuditDimensions } from '@/lib/forgepilot-missions';
 
 type Overview = NonNullable<Awaited<ReturnType<typeof getForgePilotOverviewAction>>>;
-type Tab = CommandMode | 'copilot' | 'insights' | 'brand' | 'history' | 'growth';
+type Tab = CommandMode | 'copilot' | 'insights' | 'brand' | 'history' | 'growth' | 'productCopy';
 const commandTabs: CommandMode[] = ['overview','actions','intelligence','autopilot','experiments','marketing','business'];
 function isCommandTab(tab: Tab): tab is CommandMode { return commandTabs.includes(tab as CommandMode); }
 type Preview = { id: ImprovementId; title: string; customization: any; version: string };
@@ -92,7 +93,7 @@ export default function ForgePilotClient({ initial }: { initial: Overview | null
   const [actionBrief,setActionBrief]=useState('');
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get('tab');
-    if (requested && (commandTabs.includes(requested as CommandMode) || ['copilot','growth','brand','history','insights'].includes(requested))) setTab(requested as Tab);
+    if (requested && (commandTabs.includes(requested as CommandMode) || ['copilot','growth','brand','history','insights','productCopy'].includes(requested))) setTab(requested as Tab);
   }, []);
   const [preview, setPreview] = useState<Preview | null>(null);
   const [draft, setDraft] = useState<ForgePilotBrand>(initial?.brand || { audience: '', positioning: '', tone: '', tagline: '' });
@@ -174,6 +175,7 @@ export default function ForgePilotClient({ initial }: { initial: Overview | null
   const navigation: Array<{ id: Tab; title: string; icon: typeof Sparkles }> = [
     { id: 'overview', title: 'Visão geral', icon: Activity },
     { id: 'copilot', title: 'Copilot & Missions', icon: BrainCircuit },
+    { id: 'productCopy', title: 'Melhorar produto', icon: Package },
     { id: 'actions', title: 'Action Engine', icon: WandSparkles },
     { id: 'intelligence', title: 'Intelligence', icon: TrendingUp },
     { id: 'autopilot', title: 'Autopilot', icon: ShieldCheck },
@@ -216,6 +218,7 @@ export default function ForgePilotClient({ initial }: { initial: Overview | null
         </aside>
         <main className="min-w-0 space-y-5">
       {locked&&feature&&<PlanUpgrade feature={feature}/>}
+      {!locked && tab === 'productCopy' && <ForgePilotProductCopy key={store.id} storeId={store.id} initialProducts={products.map(product => ({ id: String(product.id), name: String(product.name) }))} />}
       {!locked && isCommandTab(tab) && <ForgePilotCommand key={store.id} storeId={store.id} domain={store.domain} mode={tab} brief={actionBrief} onRefresh={refresh} onNavigate={setTab}/>}
       {notice && <div role="status" className="flex items-center gap-2 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-700 dark:text-emerald-200"><CheckCircle2 className="h-5 w-5 shrink-0" /> {notice}</div>}
       {error && <div role="alert" className="rounded-xl border border-rose-500/20 bg-rose-500/10 px-4 py-3 text-sm font-semibold text-rose-700 dark:text-rose-200">{error} <button onClick={() => { setError(null); void refresh(); }} className="ml-2 underline">Atualizar</button></div>}

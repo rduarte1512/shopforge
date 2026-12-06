@@ -10,7 +10,7 @@
     "test:store-switch": "node scripts/test-store-switch.cjs",
     "test:store-switch-ui": "node scripts/test-store-switch-ui.cjs",
     "test:subscription-methods": "node scripts/test-subscription-methods.cjs",
-    "build": "npm run test:subscription-methods && npm run test:ai-niche && npm run test:layouts && npm run test:ai-designer && npm run test:store-switch && npm run test:store-switch-ui && npm run test:forgepilot && npm run test:growth-lab && npm run test:missions && npm run test:forgepilot-pro && npm run test:forgepilot-batch && npm run test:forgepilot-tokens && npm run test:forgeads && next build",
+    "build": "npm run test:subscription-methods && npm run test:ai-niche && npm run test:layouts && npm run test:ai-designer && npm run test:store-switch && npm run test:store-switch-ui && npm run test:forgepilot && npm run test:growth-lab && npm run test:missions && npm run test:forgepilot-pro && npm run test:forgepilot-batch && npm run test:forgepilot-tokens && npm run test:forgeads && npm run test:checkout-orders && npm run test:forgepilot-product-copy && next build",
     "start": "next start",
     "lint": "eslint .",
     "clean": "next clean",
@@ -20,7 +20,9 @@
     "test:forgepilot-pro": "node scripts/test-forgepilot-pro.cjs",
     "test:forgepilot-batch": "node scripts/test-forgepilot-batch.cjs",
     "test:forgepilot-tokens": "node scripts/test-forgepilot-tokens.cjs",
-    "test:forgeads": "node scripts/test-forgeads.cjs"
+    "test:forgeads": "node scripts/test-forgeads.cjs",
+    "test:checkout-orders": "node scripts/test-checkout-orders.cjs",
+    "test:forgepilot-product-copy": "node --test scripts/test-forgepilot-product-copy.cjs"
   },
   "dependencies": {
     "@clerk/localizations": "^4.5.8",

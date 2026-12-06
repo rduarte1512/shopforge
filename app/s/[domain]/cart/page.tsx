@@ -2,17 +2,15 @@
 
 import {
   checkCouponAction,
-  getAffiliateByCodeAction,
-  getCouponsAction,
   getShippingMethodsAction,
   getStorefrontDataAction,
 } from '@/lib/actions';
 import { createStorefrontOrderAction } from '@/lib/checkout-actions';
+import { checkoutCurrency, checkoutTotals, moneyCents } from '@/lib/checkout-pricing';
 import { recoverAbandonedCartAction } from '@/lib/abandoned-cart-actions';
 import { getEnabledPaymentMethods, StorefrontPaymentMethod } from '@/lib/payment-methods';
 import { useCart } from '@/components/CartProvider';
 import { emitStorefrontTraffic } from '@/components/storefront/StoreTrafficTracker';
-import { useCurrency } from '@/hooks/useCurrency';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
@@ -69,11 +67,9 @@ function getCartSessionId(storeKey: string) {
 export default function CartPage() {
   const params = useParams() as { domain: string };
   const { items, removeItem, clearCart } = useCart();
-  const { formatPrice } = useCurrency();
 
   const [store, setStore] = useState<any>(null);
   const [products, setProducts] = useState<any[]>([]);
-  const [, setCoupons] = useState<any[]>([]);
   const [shippingMethods, setShippingMethods] = useState<any[]>([]);
   const [customer, setCustomer] = useState<any>(null);
   const [useAccount, setUseAccount] = useState(true);
@@ -105,13 +101,8 @@ export default function CartPage() {
           setFormData({ name: loggedCustomer.name || '', email: loggedCustomer.email || '' });
         }
 
-        const [shippingData, couponsData] = await Promise.all([
-          getShippingMethodsAction(storefrontData.store.id),
-          getCouponsAction(storefrontData.store.id),
-        ]);
-
+        const shippingData = await getShippingMethodsAction(storefrontData.store.id);
         setShippingMethods((shippingData || []).filter((m: any) => m.active !== false));
-        setCoupons((couponsData || []).filter((c: any) => c.active !== false));
       } catch (err) {
         console.error('Error fetching cart data:', err);
       } finally {
@@ -134,28 +125,38 @@ export default function CartPage() {
     );
   }, [store]);
 
+  const currency = checkoutCurrency(store?.base_currency || store?.currency);
+  const formatPrice = (amount: number) => new Intl.NumberFormat('pt-PT', {
+    style: 'currency', currency, minimumFractionDigits: 2, maximumFractionDigits: 2,
+  }).format(amount);
+
   const cartItems = useMemo(() => items.map(item => {
     const product = products.find(p => p.id === item.productId);
-    return { ...item, product };
-  }).filter(item => item.product), [items, products]);
+    const variants: any[] = Array.isArray(product?.variants) ? product.variants : [];
+    const variant = item.variantId ? variants.find(v => v?.id === item.variantId && v.is_active !== false) : undefined;
+    let unitCents: number | null = null;
+    if (product && (!item.variantId || variant)) {
+      try { unitCents = moneyCents(variant?.price ?? product.price); } catch { /* Invalid catalog price. */ }
+    }
+    return { ...item, product, unitCents };
+  }), [items, products]);
 
-  const subtotal = useMemo(() => cartItems.reduce((sum, item) => sum + (Number(item.product?.price || 0) * item.quantity), 0), [cartItems]);
+  const subtotalCents = cartItems.reduce((sum, item) => sum + (item.unitCents ?? 0) * item.quantity, 0);
   const selectedShipping = useMemo(() => shippingMethods.find((m: any) => m.id === selectedShippingId) || shippingMethods[0], [selectedShippingId, shippingMethods]);
   const selectedPayment = useMemo(() => paymentMethods.find(method => method.id === selectedPaymentId) || paymentMethods[0], [selectedPaymentId, paymentMethods]);
 
-  const shippingCost = useMemo(() => {
-    if (!selectedShipping) return 0;
-    if (selectedShipping.min_order_for_free && subtotal >= Number(selectedShipping.min_order_for_free)) return 0;
-    return Number(selectedShipping.cost) || 0;
-  }, [selectedShipping, subtotal]);
-
-  const discountAmount = useMemo(() => {
-    if (!appliedCoupon) return 0;
-    if (appliedCoupon.discount_type === 'percentage') return subtotal * (Number(appliedCoupon.discount_value) / 100);
-    return Number(appliedCoupon.discount_value) || 0;
-  }, [appliedCoupon, subtotal]);
-
-  const total = Math.max(0, subtotal + shippingCost - discountAmount);
+  const quote = useMemo(() => {
+    if (cartItems.some(item => item.unitCents === null || !Number.isInteger(item.quantity) || item.quantity < 1)) return null;
+    try {
+      return checkoutTotals(subtotalCents, selectedShipping, appliedCoupon);
+    } catch {
+      return null;
+    }
+  }, [cartItems, subtotalCents, selectedShipping, appliedCoupon]);
+  const subtotal = subtotalCents / 100;
+  const shippingCost = (quote?.shippingCost ?? 0) / 100;
+  const discountAmount = (quote?.discount ?? 0) / 100;
+  const total = (quote?.total ?? 0) / 100;
   const checkoutName = customer && useAccount ? customer.name : formData.name;
   const checkoutEmail = customer && useAccount ? customer.email : formData.email;
 
@@ -170,8 +171,8 @@ export default function CartPage() {
         setAppliedCoupon(null);
         return;
       }
-      if (subtotal < Number(coupon.min_purchase)) {
-        setCouponError(`Compra mínima de ${formatPrice(Number(coupon.min_purchase))} necessária.`);
+      if (subtotalCents < moneyCents(coupon.min_purchase ?? 0)) {
+        setCouponError(`Compra mínima de ${formatPrice(moneyCents(coupon.min_purchase ?? 0) / 100)} necessária.`);
         setAppliedCoupon(null);
         return;
       }
@@ -185,6 +186,7 @@ export default function CartPage() {
     e.preventDefault();
     if (!selectedShipping) return alert('Por favor, selecione um método de envio.');
     if (!selectedPayment) return alert('Por favor, selecione um método de pagamento.');
+    if (!quote) return alert('Atualiza ou remove os artigos indisponíveis do carrinho.');
     if (accountsEnabled && requireLoginForCheckout && !customer) {
       alert('Esta loja exige login para finalizar a compra. Entre ou crie conta primeiro.');
       window.location.href = `/s/${store.domain}/account`;
@@ -196,36 +198,22 @@ export default function CartPage() {
     setIsCheckingOut(true);
 
     try {
-      const refCode = sessionStorage.getItem('affiliate_ref');
-      let affiliateLinkId = null;
-
-      if (refCode && store) {
-        const linkData = await getAffiliateByCodeAction(store.id, refCode);
-        if (linkData) affiliateLinkId = linkData.id;
-      }
-
-      const orderItemsData = cartItems.map(i => ({
-        product_id: i.productId,
-        quantity: i.quantity,
-        price: Number(i.product.price),
+      const orderItemsData = cartItems.map(item => ({
+        product_id: item.productId,
+        variant_id: item.variantId ?? null,
+        quantity: item.quantity,
       }));
 
       const orderResult = await createStorefrontOrderAction({
         store_id: store.id,
         customer_name: checkoutName,
         customer_email: checkoutEmail,
-        status: 'pending',
-        subtotal,
-        total,
-        shipping_cost: shippingCost,
-        discount_amount: discountAmount,
         coupon_id: appliedCoupon?.id || null,
         shipping_method_id: selectedShipping.id,
-        currency: 'EUR',
         payment_method_id: selectedPayment.id,
-        payment_method_type: selectedPayment.type,
-        payment_instructions: selectedPayment.instructions || null,
-        affiliate_link_id: affiliateLinkId,
+        affiliate_code: sessionStorage.getItem('affiliate_ref'),
+        expected_total_cents: quote.total,
+        expected_currency: currency,
       }, orderItemsData);
 
       if (!orderResult?.success) throw new Error(orderResult?.error || 'Não foi possível guardar a encomenda.');
@@ -234,7 +222,7 @@ export default function CartPage() {
       if (sessionId) recoverAbandonedCartAction(store.id, sessionId).catch(console.error);
 
       clearCart();
-      setPaymentInfo({ name: selectedPayment.name, instructions: selectedPayment.instructions || '' });
+      setPaymentInfo(orderResult.payment);
       setSuccess(true);
     } catch (error: any) {
       alert(`Erro ao processar encomenda: ${error?.message || 'Tente novamente.'}`);
@@ -334,10 +322,10 @@ export default function CartPage() {
                         <div className="flex justify-between gap-4 items-start">
                           <div>
                             <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.28em] mb-2">{item.product?.category || 'Produto premium'}</p>
-                            <h3 className="font-black text-xl md:text-2xl leading-tight text-slate-950">{item.product?.name}</h3>
+                            <h3 className="font-black text-xl md:text-2xl leading-tight text-slate-950">{item.product?.name ?? 'Artigo indisponível'}</h3>
                             <span className="inline-flex mt-4 rounded-full bg-white border border-black/5 px-3 py-1 text-xs font-black text-slate-600">Quantidade: {item.quantity}</span>
                           </div>
-                          <p className="font-black text-xl md:text-2xl whitespace-nowrap text-slate-950">{formatPrice(Number(item.product?.price || 0) * item.quantity)}</p>
+                          <p className="font-black text-xl md:text-2xl whitespace-nowrap text-slate-950">{item.unitCents === null ? 'Indisponível' : formatPrice(item.unitCents * item.quantity / 100)}</p>
                         </div>
                         <button onClick={() => removeItem(item.productId, item.variantId)} className="text-xs font-black text-slate-300 hover:text-rose-500 flex items-center gap-2 transition-colors w-fit mt-6 uppercase tracking-[0.18em]">
                           <Trash2 className="w-4 h-4" /> Remover
@@ -380,7 +368,7 @@ export default function CartPage() {
                     <p className="text-[10px] font-black text-white/35 uppercase tracking-[0.28em] mb-3">Cupão de desconto</p>
                     <div className="flex gap-2"><div className="relative flex-1"><Ticket className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/35" /><input type="text" placeholder="Código" value={couponCode} onChange={e => setCouponCode(e.target.value)} className="w-full pl-10 pr-4 py-4 rounded-2xl bg-white/8 border border-white/10 focus:outline-none focus:border-white/35 font-mono font-black text-sm text-white placeholder:text-white/25" /></div><button onClick={handleApplyCoupon} className="px-5 py-4 bg-white text-slate-950 rounded-2xl font-black text-sm hover:bg-white/90 transition-colors">Aplicar</button></div>
                     {couponError && <p className="text-xs text-red-300 mt-3 font-bold flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {couponError}</p>}
-                    {appliedCoupon && <p className="text-xs text-emerald-300 mt-3 font-bold flex items-center gap-1"><CheckCircle2 className="w-3 h-3" /> Cupão {appliedCoupon.code} aplicado!</p>}
+                    {appliedCoupon && <div className="text-xs text-emerald-300 mt-3 font-bold flex items-center gap-2"><CheckCircle2 className="w-3 h-3" /> Cupão {appliedCoupon.code} aplicado! <button type="button" className="underline" onClick={() => { setAppliedCoupon(null); setCouponCode(''); setCouponError(''); }}>Remover cupão</button></div>}
                   </div>
 
                   <div className="space-y-4 mb-7 rounded-[2rem] bg-white/[0.06] p-5 border border-white/10">
@@ -388,7 +376,7 @@ export default function CartPage() {
                     <div className="flex justify-between text-sm font-bold text-white/55"><span>Envio</span><span className="text-white">{shippingCost === 0 ? 'Grátis' : formatPrice(shippingCost)}</span></div>
                     {selectedPayment && <div className="flex justify-between text-sm font-bold text-white/55"><span>Pagamento</span><span className="text-white text-right">{selectedPayment.name}</span></div>}
                     {discountAmount > 0 && <div className="flex justify-between text-sm font-black text-emerald-300"><span>Desconto</span><span>- {formatPrice(discountAmount)}</span></div>}
-                    <div className="pt-5 border-t border-white/10 flex justify-between items-end"><span className="font-black text-white/70">Total</span><span className="font-black text-4xl tracking-tighter text-white">{formatPrice(total)}</span></div>
+                    <div className="pt-5 border-t border-white/10 flex justify-between items-end"><span className="font-black text-white/70">Total</span><span className="font-black text-4xl tracking-tighter text-white">{quote ? formatPrice(total) : 'Indisponível'}</span></div>
                   </div>
 
                   <form onSubmit={handleCheckout} className="space-y-4">
@@ -414,7 +402,7 @@ export default function CartPage() {
                         )}
                       </>
                     )}
-                    <button type="submit" disabled={isCheckingOut || !selectedPayment || !selectedShipping || (accountsEnabled && requireLoginForCheckout && !customer)} className="w-full py-5 rounded-2xl text-slate-950 bg-white font-black text-lg transition-all hover:bg-white/90 disabled:opacity-40 shadow-xl shadow-black/20 mt-4 flex items-center justify-center gap-2">
+                    <button type="submit" disabled={isCheckingOut || !quote || !selectedPayment || !selectedShipping || (accountsEnabled && requireLoginForCheckout && !customer)} className="w-full py-5 rounded-2xl text-slate-950 bg-white font-black text-lg transition-all hover:bg-white/90 disabled:opacity-40 shadow-xl shadow-black/20 mt-4 flex items-center justify-center gap-2">
                       {isCheckingOut && <Loader2 className="w-5 h-5 animate-spin" />}
                       {isCheckingOut ? 'A processar...' : 'Finalizar Compra'}
                     </button>
